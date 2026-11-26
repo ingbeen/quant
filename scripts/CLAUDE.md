@@ -22,7 +22,6 @@ CLI 스크립트 계층(`scripts/`)은 사용자 인터페이스를 제공하며
 
 - `@cli_exception_handler` 가 예외를 ERROR 로그(스택 트레이스 포함)로 남기고 종료 코드 1 을 반환한다 — 스크립트에 try-except 를 두지 않고, 비즈니스 로직의 예외를 변환하거나 숨기지 않는다
 - 실행 위치에 `storage` 폴더가 없으면 본문을 실행하지 않고 「저장소 루트에서 실행하세요」로 실패한다 — 입력 · 결과 경로가 실행 위치 기준이다
-- ERROR 로그는 CLI 계층에서만 쓴다 (비즈니스 로직에서는 금지)
 
 근거 위치: [src/qbt/utils/cli_helpers.py](../src/qbt/utils/cli_helpers.py)
 

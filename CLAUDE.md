@@ -4,16 +4,9 @@
 
 ---
 
-## 계획서 규약 — 이 프로젝트의 설정 (CRITICAL)
-
-- **Scope 에 `README.md` 를 함께 적습니다.** 다른 저장소는 `docs/COMMANDS.md` 만 요구합니다 — README 를 함께 보는 것은 QBT 의 규칙입니다.
-- **별도의 설계 문서나 `docs/ROADMAP.md` 가 없습니다.** 설계 결정·탈락안·Phase 상태를 남길 곳이 필요하면 `docs/research/` 의 보고서 본문에 씁니다.
-
----
-
 ## 프로젝트 개요
 
-QBT(Quant BackTest)는 주식 백테스팅 CLI 도구입니다 (`src/qbt/`). 기능 소개는 [README.md](README.md)에 있습니다.
+QBT(Quant BackTest)는 주식 백테스팅 CLI 도구입니다 (`src/qbt/`). 기능 소개는 [README.md](README.md)에 있습니다 — 기능을 더하거나 바꾸면 README 도 함께 고칩니다.
 
 - 주요 라이브러리: pandas, Plotly, Streamlit, streamlit-lightweight-charts-v5 (`vendor/` 포크)
 
@@ -26,7 +19,7 @@ quant/
 ├── src/qbt/    # 패키지 소스 코드 — backtest · utils (상세: src/qbt/CLAUDE.md)
 ├── tests/      # 테스트 코드 (상세: tests/CLAUDE.md)
 ├── scripts/    # CLI 스크립트 — backtest (상세: scripts/CLAUDE.md)
-├── docs/       # 문서 — plans/ 계획서 · research/ 연구 보고서 (상세: docs/CLAUDE.md)
+├── docs/       # 문서 — research/ 연구 보고서 · 설계 결정과 과거 이력의 자리 (상세: docs/CLAUDE.md)
 ├── storage/    # 시세 사본(stock — quant-data 가 내보냄) · 결과(results)
 └── vendor/     # 서드파티 포크 (streamlit-lightweight-charts-v5)
 ```
@@ -54,8 +47,6 @@ quant/
   스크립트가 없습니다. 받을 파일은 `storage/stock/quant_data_files.txt`, 받은 버전의 매니페스트(quant-data 커밋 번호 · 기준일 · 파일별 기간)는
   같은 폴더의 `quant_data_manifest.json` 에 있습니다. quant-data 를 다룰 때는 그 저장소의 `CLAUDE.md` 를 먼저 `Read` 로 엽니다 —
   비정상 시세를 받아들일지 · 뺄지는 거기서 사람만 정합니다.
-- **결과 비교 중일 때 quant-data 갱신 · 내보내기를 함부로 다시 돌리지 않습니다.** 데이터가 갱신되면
-  결과 변화의 원인이 코드 변경인지 데이터 추가인지 분리할 수 없게 됩니다.
 
 ---
 
