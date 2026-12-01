@@ -2,43 +2,33 @@
   "display_name": "Q-2-3XS (UPRO 35% / TQQQ 35% / GLD 15%(B&H) / TLT 15%(B&H))",
   "portfolio_summary": {
     "initial_capital": 10000000,
-    "final_capital": 4583691776,
-    "total_return_pct": 45736.92,
-    "cagr": 16.41,
+    "final_capital": 4080904002,
+    "total_return_pct": 40709.04,
+    "cagr": 16.06,
     "mdd": -63.0,
-    "calmar": 0.2605,
-    "sharpe_ratio": 0.6543,
-    "sortino_ratio": 0.8998,
-    "total_trades": 414,
+    "calmar": 0.2549,
+    "sharpe_ratio": 0.6439,
+    "sortino_ratio": 0.8852,
+    "total_trades": 416,
     "start_date": "1986-07-16",
-    "end_date": "2026-11-10"
+    "end_date": "2026-11-27"
   },
   "per_asset": [
     {
       "asset_id": "upro",
-      "target_weight": 0.35,
-      "open_position": {
-        "entry_date": "2025-05-21",
-        "entry_price": 82.803,
-        "shares": 11835776
-      }
+      "target_weight": 0.35
     },
     {
       "asset_id": "tqqq",
-      "target_weight": 0.35,
-      "open_position": {
-        "entry_date": "2026-04-17",
-        "entry_price": 59.4165,
-        "shares": 26858446
-      }
+      "target_weight": 0.35
     },
     {
       "asset_id": "gld",
       "target_weight": 0.15,
       "open_position": {
         "entry_date": "1986-07-17",
-        "entry_price": 268.2244,
-        "shares": 2012713
+        "entry_price": 268.2243,
+        "shares": 2012715
       }
     },
     {
@@ -46,8 +36,8 @@
       "target_weight": 0.15,
       "open_position": {
         "entry_date": "1986-07-17",
-        "entry_price": 88.459,
-        "shares": 8742800
+        "entry_price": 88.0883,
+        "shares": 8785418
       }
     }
   ],
@@ -2531,7 +2521,7 @@
     {
       "year": 2026,
       "month": 11,
-      "return_pct": -3.95
+      "return_pct": -14.49
     }
   ],
   "yearly_returns": [
@@ -2697,7 +2687,7 @@
     },
     {
       "year": 2026,
-      "return_pct": -2.81
+      "return_pct": -13.47
     }
   ],
   "period_performance": {
@@ -2705,90 +2695,90 @@
       {
         "label": "전체",
         "start_date": "1986-07-16",
-        "end_date": "2026-11-10",
-        "cagr": 16.41,
+        "end_date": "2026-11-27",
+        "cagr": 16.06,
         "mdd": -63.0,
-        "total_return_pct": 45736.92
+        "total_return_pct": 40709.04
       },
       {
         "label": "앞 절반",
         "start_date": "1986-07-16",
-        "end_date": "2006-09-12",
-        "cagr": 12.7,
+        "end_date": "2006-09-21",
+        "cagr": 12.72,
         "mdd": -63.0,
-        "total_return_pct": 1013.81
+        "total_return_pct": 1021.41
       },
       {
         "label": "뒤 절반",
-        "start_date": "2006-09-12",
-        "end_date": "2026-11-10",
-        "cagr": 20.25,
+        "start_date": "2006-09-21",
+        "end_date": "2026-11-27",
+        "cagr": 19.49,
         "mdd": -40.21,
-        "total_return_pct": 4015.33
+        "total_return_pct": 3539.09
       },
       {
         "label": "최근 20년",
-        "start_date": "2006-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 19.88,
+        "start_date": "2006-11-27",
+        "end_date": "2026-11-27",
+        "cagr": 19.09,
         "mdd": -40.21,
-        "total_return_pct": 3655.5
+        "total_return_pct": 3190.93
       },
       {
         "label": "최근 10년",
-        "start_date": "2016-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 22.82,
+        "start_date": "2016-11-28",
+        "end_date": "2026-11-27",
+        "cagr": 20.99,
         "mdd": -40.21,
-        "total_return_pct": 681.17
+        "total_return_pct": 571.74
       },
       {
         "label": "최근 5년",
-        "start_date": "2021-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 11.2,
+        "start_date": "2021-11-29",
+        "end_date": "2026-11-27",
+        "cagr": 8.17,
         "mdd": -36.2,
-        "total_return_pct": 70.05
+        "total_return_pct": 48.02
       },
       {
         "label": "최근 3년",
-        "start_date": "2023-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 21.07,
+        "start_date": "2023-11-27",
+        "end_date": "2026-11-27",
+        "cagr": 13.77,
         "mdd": -34.79,
-        "total_return_pct": 77.51
+        "total_return_pct": 47.26
       },
       {
         "label": "닷컴 정점부터",
         "start_date": "2000-03-24",
-        "end_date": "2026-11-10",
-        "cagr": 14.67,
+        "end_date": "2026-11-27",
+        "cagr": 14.14,
         "mdd": -52.31,
-        "total_return_pct": 3726.83
+        "total_return_pct": 3307.07
       },
       {
         "label": "닷컴 바닥 뒤부터",
         "start_date": "2002-10-09",
-        "end_date": "2026-11-10",
-        "cagr": 19.6,
+        "end_date": "2026-11-27",
+        "cagr": 18.99,
         "mdd": -40.21,
-        "total_return_pct": 7359.15
+        "total_return_pct": 6540.94
       },
       {
         "label": "금융위기 직전 고점부터",
         "start_date": "2007-10-09",
-        "end_date": "2026-11-10",
-        "cagr": 19.14,
+        "end_date": "2026-11-27",
+        "cagr": 18.37,
         "mdd": -40.21,
-        "total_return_pct": 2729.23
+        "total_return_pct": 2418.89
       },
       {
         "label": "금융위기 바닥 뒤부터",
         "start_date": "2009-03-09",
-        "end_date": "2026-11-10",
-        "cagr": 22.38,
+        "end_date": "2026-11-27",
+        "cagr": 21.52,
         "mdd": -40.21,
-        "total_return_pct": 3450.13
+        "total_return_pct": 3060.71
       }
     ],
     "regimes": [
@@ -6090,15 +6080,15 @@
       "positive_years": 28,
       "negative_years": 13,
       "median_pct": 13.07,
-      "mean_pct": 20.86,
+      "mean_pct": 20.6,
       "top_years": [
         1999,
         1995,
         2013
       ],
-      "top3_share_pct": 31.1,
-      "mean_without_top3_pct": 14.37,
-      "mean_without_top5_pct": 11.13
+      "top3_share_pct": 31.5,
+      "mean_without_top3_pct": 14.11,
+      "mean_without_top5_pct": 10.87
     }
   },
   "yearly_asset_contributions": [
@@ -6544,12 +6534,12 @@
     },
     {
       "year": 2026,
-      "return_pct": -2.81,
+      "return_pct": -13.47,
       "assets": {
-        "upro": 6.52,
-        "tqqq": -7.97,
-        "gld": -0.83,
-        "tlt": -0.52
+        "upro": 2.43,
+        "tqqq": -13.19,
+        "gld": -2.33,
+        "tlt": -0.38
       },
       "other_pct": 0.0
     }

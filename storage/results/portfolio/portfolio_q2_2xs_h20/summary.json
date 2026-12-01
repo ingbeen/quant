@@ -2,42 +2,32 @@
   "display_name": "Q-2-2XS-H20 (SSO 25% / QLD 25% / SPY 10%(B&H) / QQQ 10%(B&H) / GLD 15%(B&H) / TLT 15%(B&H))",
   "portfolio_summary": {
     "initial_capital": 10000000,
-    "final_capital": 1288428255,
-    "total_return_pct": 12784.28,
-    "cagr": 12.81,
+    "final_capital": 1206732975,
+    "total_return_pct": 11967.33,
+    "cagr": 12.61,
     "mdd": -38.32,
-    "calmar": 0.3342,
-    "sharpe_ratio": 0.7611,
-    "sortino_ratio": 1.0525,
-    "total_trades": 469,
+    "calmar": 0.329,
+    "sharpe_ratio": 0.7505,
+    "sortino_ratio": 1.0375,
+    "total_trades": 471,
     "start_date": "1986-07-16",
-    "end_date": "2026-11-10"
+    "end_date": "2026-11-27"
   },
   "per_asset": [
     {
       "asset_id": "sso",
-      "target_weight": 0.25,
-      "open_position": {
-        "entry_date": "2025-05-21",
-        "entry_price": 44.458,
-        "shares": 5132947
-      }
+      "target_weight": 0.25
     },
     {
       "asset_id": "qld",
-      "target_weight": 0.25,
-      "open_position": {
-        "entry_date": "2026-04-17",
-        "entry_price": 76.2966,
-        "shares": 3608183
-      }
+      "target_weight": 0.25
     },
     {
       "asset_id": "spy",
       "target_weight": 0.1,
       "open_position": {
         "entry_date": "1986-07-17",
-        "entry_price": 265.6139,
+        "entry_price": 265.6147,
         "shares": 188738
       }
     },
@@ -46,7 +36,7 @@
       "target_weight": 0.1,
       "open_position": {
         "entry_date": "1986-07-17",
-        "entry_price": 157.5442,
+        "entry_price": 157.5421,
         "shares": 192823
       }
     },
@@ -55,7 +45,7 @@
       "target_weight": 0.15,
       "open_position": {
         "entry_date": "1986-07-17",
-        "entry_price": 224.8862,
+        "entry_price": 224.8863,
         "shares": 511627
       }
     },
@@ -64,8 +54,8 @@
       "target_weight": 0.15,
       "open_position": {
         "entry_date": "1986-07-17",
-        "entry_price": 89.5784,
-        "shares": 2534272
+        "entry_price": 89.2029,
+        "shares": 2544937
       }
     }
   ],
@@ -2571,7 +2561,7 @@
     {
       "year": 2026,
       "month": 11,
-      "return_pct": -1.69
+      "return_pct": -7.92
     }
   ],
   "yearly_returns": [
@@ -2737,7 +2727,7 @@
     },
     {
       "year": 2026,
-      "return_pct": 1.32
+      "return_pct": -5.1
     }
   ],
   "period_performance": {
@@ -2745,90 +2735,90 @@
       {
         "label": "전체",
         "start_date": "1986-07-16",
-        "end_date": "2026-11-10",
-        "cagr": 12.81,
+        "end_date": "2026-11-27",
+        "cagr": 12.61,
         "mdd": -38.32,
-        "total_return_pct": 12784.28
+        "total_return_pct": 11967.33
       },
       {
         "label": "앞 절반",
         "start_date": "1986-07-16",
-        "end_date": "2006-09-12",
-        "cagr": 11.16,
+        "end_date": "2006-09-21",
+        "cagr": 11.17,
         "mdd": -38.32,
-        "total_return_pct": 743.33
+        "total_return_pct": 748.27
       },
       {
         "label": "뒤 절반",
-        "start_date": "2006-09-12",
-        "end_date": "2026-11-10",
-        "cagr": 14.48,
+        "start_date": "2006-09-21",
+        "end_date": "2026-11-27",
+        "cagr": 14.06,
         "mdd": -25.29,
-        "total_return_pct": 1427.79
+        "total_return_pct": 1322.58
       },
       {
         "label": "최근 20년",
-        "start_date": "2006-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 14.21,
+        "start_date": "2006-11-27",
+        "end_date": "2026-11-27",
+        "cagr": 13.77,
         "mdd": -25.29,
-        "total_return_pct": 1326.33
+        "total_return_pct": 1219.76
       },
       {
         "label": "최근 10년",
-        "start_date": "2016-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 16.52,
+        "start_date": "2016-11-28",
+        "end_date": "2026-11-27",
+        "cagr": 15.57,
         "mdd": -25.29,
-        "total_return_pct": 361.05
+        "total_return_pct": 324.96
       },
       {
         "label": "최근 5년",
-        "start_date": "2021-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 9.95,
+        "start_date": "2021-11-29",
+        "end_date": "2026-11-27",
+        "cagr": 8.27,
         "mdd": -24.94,
-        "total_return_pct": 60.67
+        "total_return_pct": 48.73
       },
       {
         "label": "최근 3년",
-        "start_date": "2023-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 18.55,
+        "start_date": "2023-11-27",
+        "end_date": "2026-11-27",
+        "cagr": 14.23,
         "mdd": -20.19,
-        "total_return_pct": 66.62
+        "total_return_pct": 49.06
       },
       {
         "label": "닷컴 정점부터",
         "start_date": "2000-03-24",
-        "end_date": "2026-11-10",
-        "cagr": 10.91,
+        "end_date": "2026-11-27",
+        "cagr": 10.62,
         "mdd": -38.32,
-        "total_return_pct": 1475.47
+        "total_return_pct": 1375.57
       },
       {
         "label": "닷컴 바닥 뒤부터",
         "start_date": "2002-10-09",
-        "end_date": "2026-11-10",
-        "cagr": 14.37,
+        "end_date": "2026-11-27",
+        "cagr": 14.03,
         "mdd": -25.29,
-        "total_return_pct": 2438.57
+        "total_return_pct": 2277.61
       },
       {
         "label": "금융위기 직전 고점부터",
         "start_date": "2007-10-09",
-        "end_date": "2026-11-10",
-        "cagr": 13.69,
+        "end_date": "2026-11-27",
+        "cagr": 13.26,
         "mdd": -25.29,
-        "total_return_pct": 1057.43
+        "total_return_pct": 984.05
       },
       {
         "label": "금융위기 바닥 뒤부터",
         "start_date": "2009-03-09",
-        "end_date": "2026-11-10",
-        "cagr": 16.18,
+        "end_date": "2026-11-27",
+        "cagr": 15.7,
         "mdd": -25.29,
-        "total_return_pct": 1315.35
+        "total_return_pct": 1225.6
       }
     ],
     "regimes": [
@@ -4279,7 +4269,7 @@
           },
           {
             "start_date": "2014-04-01",
-            "cagr": 10.93
+            "cagr": 10.92
           },
           {
             "start_date": "2014-05-01",
@@ -5942,7 +5932,7 @@
           },
           {
             "start_date": "2013-04-01",
-            "cagr": 14.13
+            "cagr": 14.12
           },
           {
             "start_date": "2013-05-01",
@@ -6127,18 +6117,18 @@
     ],
     "concentration": {
       "year_count": 41,
-      "positive_years": 29,
-      "negative_years": 12,
+      "positive_years": 28,
+      "negative_years": 13,
       "median_pct": 13.47,
-      "mean_pct": 14.27,
+      "mean_pct": 14.11,
       "top_years": [
         1999,
         1995,
         1991
       ],
-      "top3_share_pct": 25.68,
-      "mean_without_top3_pct": 10.6,
-      "mean_without_top5_pct": 8.75
+      "top3_share_pct": 25.97,
+      "mean_without_top3_pct": 10.45,
+      "mean_without_top5_pct": 8.6
     }
   },
   "yearly_asset_contributions": [
@@ -6664,14 +6654,14 @@
     },
     {
       "year": 2026,
-      "return_pct": 1.32,
+      "return_pct": -5.1,
       "assets": {
-        "sso": 3.9,
-        "qld": -2.95,
-        "spy": 1.03,
-        "qqq": 1.0,
-        "gld": -1.01,
-        "tlt": -0.67
+        "sso": 1.85,
+        "qld": -5.38,
+        "spy": 0.71,
+        "qqq": 0.64,
+        "gld": -2.41,
+        "tlt": -0.52
       },
       "other_pct": 0.0
     }

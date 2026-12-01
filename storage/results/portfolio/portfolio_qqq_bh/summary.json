@@ -2,16 +2,16 @@
   "display_name": "QQQ B&H (QQQ 100% 보유)",
   "portfolio_summary": {
     "initial_capital": 10000000,
-    "final_capital": 2149055302,
-    "total_return_pct": 21390.55,
-    "cagr": 14.25,
+    "final_capital": 2073349737,
+    "total_return_pct": 20633.5,
+    "cagr": 14.13,
     "mdd": -82.96,
-    "calmar": 0.1717,
-    "sharpe_ratio": 0.6471,
-    "sortino_ratio": 0.927,
+    "calmar": 0.1703,
+    "sharpe_ratio": 0.6425,
+    "sortino_ratio": 0.9205,
     "total_trades": 0,
     "start_date": "1986-07-16",
-    "end_date": "2026-11-10"
+    "end_date": "2026-11-27"
   },
   "per_asset": [
     {
@@ -2471,7 +2471,7 @@
     {
       "year": 2026,
       "month": 11,
-      "return_pct": -2.28
+      "return_pct": -5.72
     }
   ],
   "yearly_returns": [
@@ -2637,7 +2637,7 @@
     },
     {
       "year": 2026,
-      "return_pct": 10.21
+      "return_pct": 6.33
     }
   ],
   "period_performance": {
@@ -2645,90 +2645,90 @@
       {
         "label": "전체",
         "start_date": "1986-07-16",
-        "end_date": "2026-11-10",
-        "cagr": 14.25,
+        "end_date": "2026-11-27",
+        "cagr": 14.13,
         "mdd": -82.96,
-        "total_return_pct": 21390.55
+        "total_return_pct": 20633.5
       },
       {
         "label": "앞 절반",
         "start_date": "1986-07-16",
-        "end_date": "2006-09-12",
-        "cagr": 12.53,
+        "end_date": "2006-09-21",
+        "cagr": 12.58,
         "mdd": -82.96,
-        "total_return_pct": 979.47
+        "total_return_pct": 993.7
       },
       {
         "label": "뒤 절반",
-        "start_date": "2006-09-12",
-        "end_date": "2026-11-10",
-        "cagr": 15.99,
+        "start_date": "2006-09-21",
+        "end_date": "2026-11-27",
+        "cagr": 15.69,
         "mdd": -53.4,
-        "total_return_pct": 1890.84
+        "total_return_pct": 1795.72
       },
       {
         "label": "최근 20년",
-        "start_date": "2006-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 15.66,
+        "start_date": "2006-11-27",
+        "end_date": "2026-11-27",
+        "cagr": 15.37,
         "mdd": -53.4,
-        "total_return_pct": 1734.79
+        "total_return_pct": 1645.42
       },
       {
         "label": "최근 10년",
-        "start_date": "2016-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 20.09,
+        "start_date": "2016-11-28",
+        "end_date": "2026-11-27",
+        "cagr": 19.38,
         "mdd": -35.12,
-        "total_return_pct": 523.8
+        "total_return_pct": 487.71
       },
       {
         "label": "최근 5년",
-        "start_date": "2021-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 12.29,
+        "start_date": "2021-11-29",
+        "end_date": "2026-11-27",
+        "cagr": 10.92,
         "mdd": -35.12,
-        "total_return_pct": 78.49
+        "total_return_pct": 67.82
       },
       {
         "label": "최근 3년",
-        "start_date": "2023-11-10",
-        "end_date": "2026-11-10",
-        "cagr": 21.95,
+        "start_date": "2023-11-27",
+        "end_date": "2026-11-27",
+        "cagr": 19.37,
         "mdd": -22.77,
-        "total_return_pct": 81.36
+        "total_return_pct": 70.13
       },
       {
         "label": "닷컴 정점부터",
         "start_date": "2000-03-24",
-        "end_date": "2026-11-10",
-        "cagr": 7.47,
+        "end_date": "2026-11-27",
+        "cagr": 7.32,
         "mdd": -82.96,
-        "total_return_pct": 581.86
+        "total_return_pct": 557.84
       },
       {
         "label": "닷컴 바닥 뒤부터",
         "start_date": "2002-10-09",
-        "end_date": "2026-11-10",
-        "cagr": 16.54,
+        "end_date": "2026-11-27",
+        "cagr": 16.34,
         "mdd": -53.4,
-        "total_return_pct": 3896.05
+        "total_return_pct": 3755.28
       },
       {
         "label": "금융위기 직전 고점부터",
         "start_date": "2007-10-09",
-        "end_date": "2026-11-10",
-        "cagr": 15.14,
+        "end_date": "2026-11-27",
+        "cagr": 14.88,
         "mdd": -53.4,
-        "total_return_pct": 1374.39
+        "total_return_pct": 1322.45
       },
       {
         "label": "금융위기 바닥 뒤부터",
         "start_date": "2009-03-09",
-        "end_date": "2026-11-10",
-        "cagr": 21.32,
+        "end_date": "2026-11-27",
+        "cagr": 21.01,
         "mdd": -35.12,
-        "total_return_pct": 2943.44
+        "total_return_pct": 2836.23
       }
     ],
     "regimes": [
@@ -6030,15 +6030,15 @@
       "positive_years": 33,
       "negative_years": 8,
       "median_pct": 18.11,
-      "mean_pct": 18.16,
+      "mean_pct": 18.07,
       "top_years": [
         1999,
         1998,
         1991
       ],
-      "top3_share_pct": 33.43,
-      "mean_without_top3_pct": 12.09,
-      "mean_without_top5_pct": 9.42
+      "top3_share_pct": 33.61,
+      "mean_without_top3_pct": 12.0,
+      "mean_without_top5_pct": 9.32
     }
   },
   "yearly_asset_contributions": [
@@ -6364,9 +6364,9 @@
     },
     {
       "year": 2026,
-      "return_pct": 10.21,
+      "return_pct": 6.33,
       "assets": {
-        "qqq": 10.21
+        "qqq": 6.33
       },
       "other_pct": 0.0
     }
