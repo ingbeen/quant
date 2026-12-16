@@ -25,6 +25,12 @@ poetry run python validate_project.py
 - 받을 파일: `storage/stock/quant_data_files.txt` (한 줄에 quant-data storage 기준 경로 하나)
 - 받은 버전의 매니페스트: `storage/stock/quant_data_manifest.json` — quant-data 커밋 번호 · 커밋 안 된 변경 · 기준일 · 파일별 기간
 
+워크플로우 3(선물 대리)의 원자재 ETF · 기준금리는 `storage/futures/` 로 따로 받습니다 — `storage/stock` 으로 받으면 같은 내보내기로 합성 시세까지 바뀝니다. 받을 파일과 매니페스트의 자리는 위와 같은 이름으로 그 폴더 안에 있습니다. 이 저장소 루트에서:
+
+```bash
+python3 ../quant-data/scripts/export.py --to storage/futures
+```
+
 ---
 
 ## 워크플로우 2: 백테스트 전략 분석
@@ -73,6 +79,19 @@ poetry run streamlit run scripts/backtest/app_parameter_stability.py
 ```
 
 **파라미터 변경**: [src/qbt/backtest/constants.py](../src/qbt/backtest/constants.py)
+
+## 워크플로우 3: 선물 대리 백테스트 (위성 연구)
+
+코어(운용 포트폴리오)와 겹치지 않는 위성 후보를 선물 대리 계좌로 잽니다. 결론 · 근거는 `docs/research/위성_전략_연구.md`.
+
+```bash
+# 선행: 워크플로우 1 의 storage/futures 받기 · 워크플로우 2 의 포트폴리오 백테스트(코어 결과를 읽는다)
+# 출력: storage/results/futures/{experiment_name}/ (equity, summary.csv, summary.json, 추세 실험은 trades)
+# 코어 결과의 끝날까지 자른다 — 선물 대리 시세가 그날까지 오지 않았으면 쓰기 전에 멈춘다
+poetry run python scripts/backtest/run_futures_backtest.py
+# --experiment 인자로 특정 실험 선택 가능 (기본값: all, 선택지는 --help)
+poetry run python scripts/backtest/run_futures_backtest.py --experiment <experiment_name>
+```
 
 ## 품질 검증 (통합)
 
@@ -144,5 +163,8 @@ poetry run pytest --cov=src/qbt --cov-report=html tests/
   poetry run python scripts/backtest/run_walkforward.py
   poetry run python scripts/backtest/run_param_plateau_all.py
   poetry run python scripts/backtest/run_portfolio_backtest.py
+  poetry run python scripts/backtest/run_futures_backtest.py
 )
 ```
+
+선물 대리 러너는 포트폴리오 뒤에 돈다 — 코어 결과의 끝날까지 자르고 코어와 견준다. `storage/futures` 만 다시 받았으면(원자재 ETF · 기준금리) 선물 대리 러너만 다시 돌린다.

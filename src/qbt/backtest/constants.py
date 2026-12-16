@@ -30,6 +30,15 @@ TRADING_DAYS_PER_YEAR: Final = 252
 # 부동소수 비교 허용오차 — 0 에 가까운 값 판정 · 합계와 경계 비교에 씀
 EPSILON: Final = 1e-12
 
+# --- 선물 대리 계좌 (도메인 규칙 9) ---
+FUTURES_COST_RATE: Final = 0.0002  # 비율 (0.0002 = 0.02%)
+FUTURES_TAX_RATE: Final = 0.11  # 비율 (0.11 = 11%)
+INTEREST_TAX_RATE: Final = 0.154  # 비율 (0.154 = 15.4%)
+FUTURES_VOL_WINDOW: Final = 60
+FUTURES_MAX_ASSET_WEIGHT: Final = 4.0
+CORE_BLEND_SATELLITE_WEIGHTS: Final = (0.1, 0.2)  # 비율 (0.1 = 10%)
+FUTURES_LOSS_WINDOWS: Final = (1, 2, 3)
+
 # ============================================================
 # 전략 파라미터
 # ============================================================
