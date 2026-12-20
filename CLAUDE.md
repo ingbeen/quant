@@ -19,7 +19,7 @@ quant/
 ├── src/qbt/    # 패키지 소스 코드 — backtest · utils (상세: src/qbt/CLAUDE.md)
 ├── tests/      # 테스트 코드 (상세: tests/CLAUDE.md)
 ├── scripts/    # CLI 스크립트 — backtest (상세: scripts/CLAUDE.md)
-├── docs/       # 문서 — research/ 연구 보고서 · 설계 결정과 과거 이력의 자리 (상세: docs/CLAUDE.md)
+├── docs/       # 문서 — research/ 연구 보고서 · 설계 결정과 과거 이력의 자리, plan/ 작업 문서 (상세: docs/CLAUDE.md)
 ├── storage/    # 시세 사본(stock — quant-data 가 내보냄) · 결과(results)
 └── vendor/     # 서드파티 포크 (streamlit-lightweight-charts-v5)
 ```
