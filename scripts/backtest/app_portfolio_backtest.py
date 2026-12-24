@@ -5,10 +5,10 @@
 실험별 탭에서 요약 지표 · 시그널 차트 · 에쿼티 / 드로우다운 / 자산별 비중 · 구간별 성과 · 월별 수익률 · 자산별 손익 분해를 본다.
 
 선행 스크립트:
-    poetry run python scripts/backtest/run_portfolio_backtest.py
+    uv run python scripts/backtest/run_portfolio_backtest.py
 
 실행 명령어:
-    poetry run streamlit run scripts/backtest/app_portfolio_backtest.py
+    uv run streamlit run scripts/backtest/app_portfolio_backtest.py
 """
 
 from __future__ import annotations
@@ -1052,7 +1052,7 @@ def main() -> None:
         st.error(
             "포트폴리오 실험 결과가 없습니다. "
             "먼저 run_portfolio_backtest.py를 실행하세요.\n\n"
-            "실행 명령어: `poetry run python scripts/backtest/run_portfolio_backtest.py`"
+            "실행 명령어: `uv run python scripts/backtest/run_portfolio_backtest.py`"
         )
         return
 

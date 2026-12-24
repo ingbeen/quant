@@ -5,9 +5,9 @@
 --strategy 인자로 실행할 전략을 선택할 수 있다.
 
 실행 명령어:
-    poetry run python scripts/backtest/run_single_backtest.py
-    poetry run python scripts/backtest/run_single_backtest.py --strategy buffer_zone_tqqq
-    poetry run python scripts/backtest/run_single_backtest.py --strategy buffer_zone_gld
+    uv run python scripts/backtest/run_single_backtest.py
+    uv run python scripts/backtest/run_single_backtest.py --strategy buffer_zone_tqqq
+    uv run python scripts/backtest/run_single_backtest.py --strategy buffer_zone_gld
 """
 
 import argparse

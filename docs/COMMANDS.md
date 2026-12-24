@@ -9,12 +9,14 @@
 ## 빠른 시작
 
 ```bash
-# 의존성 설치
-poetry install
+# 의존성 설치 (uv.lock 대로만 — pyproject.toml 과 어긋나면 멈춘다)
+uv sync --locked
 
 # 품질 검증 (Ruff + PyRight + Pytest)
-poetry run python validate_project.py
+uv run python validate_project.py
 ```
+
+`.python-version` 은 `3.12` 까지만 적습니다 — 끝자리까지 적었는데 pyenv 에 그 버전이 없으면, `uv run` 없이 부르는 `python3`(워크플로우 1 의 내보내기)가 에러 없이 다른 버전으로 바뀝니다.
 
 ---
 
@@ -41,41 +43,41 @@ python3 ../quant-data/scripts/export.py --to storage/futures
 # 1. 단일 전략 검증 + 결과 저장 (선행: 워크플로우 1. 버퍼존 · Buy & Hold 는 모두 상장 전까지 늘린 합성 시세를 읽는다)
 # 출력: 콘솔 (버퍼존 · Buy&Hold 비교) + 전략별 결과 폴더 (signal, equity, trades, summary)
 # --strategy 인자로 특정 전략만 실행 가능 (기본값: all, 선택지는 --help)
-poetry run python scripts/backtest/run_single_backtest.py
-poetry run python scripts/backtest/run_single_backtest.py --strategy <strategy_name>
+uv run python scripts/backtest/run_single_backtest.py
+uv run python scripts/backtest/run_single_backtest.py --strategy <strategy_name>
 
 # 2. 포트폴리오 백테스트 (선행: 워크플로우 1. 등록 실험은 모두 같은 날 시작한다 — 하나만 돌려도 같다)
 # 출력: storage/results/portfolio/{experiment_name}/ (equity, trades, summary, signal_{asset_id}, state_log, 매매법이 여럿이면 ledger · netting)
 # 실행 직후 정합성 검증 — 위반이 있으면 결과를 저장한 뒤 멈춘다 (ValueError)
-poetry run python scripts/backtest/run_portfolio_backtest.py
+uv run python scripts/backtest/run_portfolio_backtest.py
 # --experiment 인자로 특정 실험 선택 가능 (기본값: all, 선택지는 --help)
 # 다른 실험의 저장 결과가 지금 기간과 다르면(늦게 시작하는 실험을 새로 등록했거나 새 시세로 끝날이 늘었을 때) 쓰기 전에 멈춘다 — 그때는 인자 없이 전체를 돌린다
-poetry run python scripts/backtest/run_portfolio_backtest.py --experiment <experiment_name>
+uv run python scripts/backtest/run_portfolio_backtest.py --experiment <experiment_name>
 
 # 3. 워크포워드 검증 (선행: 워크플로우 1 — QQQ · QLD · TQQQ · SPY · SSO 합성)
 # 출력: storage/results/backtest/{전략명}/ (walkforward_*.csv, walkforward_summary.json, 윈도우별 상세 wfo_windows_*/)
 # 소요: 수 분 — 그리드 서치라 그리드 범위 · 윈도우 수에 따라 달라진다 (약 13분)
-poetry run python scripts/backtest/run_walkforward.py
+uv run python scripts/backtest/run_walkforward.py
 
 # --strategy 인자로 특정 전략만 실행 가능 (기본값: all, 선택지는 --help)
-poetry run python scripts/backtest/run_walkforward.py --strategy <strategy_name>
+uv run python scripts/backtest/run_walkforward.py --strategy <strategy_name>
 
 # 4. 파라미터 고원 분석 (선행: 워크플로우 1 — QQQ · SPY · GLD · TLT 합성)
-poetry run python scripts/backtest/run_param_plateau_all.py
+uv run python scripts/backtest/run_param_plateau_all.py
 # --experiment 인자로 특정 실험만 실행 가능 (기본값: all, 선택지는 --help)
 # 출력: storage/results/backtest/param_plateau/ (피벗 CSV)
 
 # 5. 대시보드 시각화 (선행: 1)
-poetry run streamlit run scripts/backtest/app_single_backtest.py
+uv run streamlit run scripts/backtest/app_single_backtest.py
 
 # 6. 포트폴리오 비교 대시보드 (선행: 2)
-poetry run streamlit run scripts/backtest/app_portfolio_backtest.py
+uv run streamlit run scripts/backtest/app_portfolio_backtest.py
 
 # 7. WFO 결과 시각화 대시보드 (선행: 3)
-poetry run streamlit run scripts/backtest/app_walkforward.py
+uv run streamlit run scripts/backtest/app_walkforward.py
 
 # 8. 파라미터 고원 시각화 대시보드 (선행: 4)
-poetry run streamlit run scripts/backtest/app_parameter_stability.py
+uv run streamlit run scripts/backtest/app_parameter_stability.py
 ```
 
 **파라미터 변경**: [src/qbt/backtest/constants.py](../src/qbt/backtest/constants.py)
@@ -88,61 +90,61 @@ poetry run streamlit run scripts/backtest/app_parameter_stability.py
 # 선행: 워크플로우 1 의 storage/futures 받기 · 워크플로우 2 의 포트폴리오 백테스트(코어 결과를 읽는다)
 # 출력: storage/results/futures/{experiment_name}/ (equity, summary.csv, summary.json, 추세 실험은 trades)
 # 코어 결과의 끝날까지 자른다 — 선물 대리 시세가 그날까지 오지 않았으면 쓰기 전에 멈춘다
-poetry run python scripts/backtest/run_futures_backtest.py
+uv run python scripts/backtest/run_futures_backtest.py
 # --experiment 인자로 특정 실험 선택 가능 (기본값: all, 선택지는 --help)
-poetry run python scripts/backtest/run_futures_backtest.py --experiment <experiment_name>
+uv run python scripts/backtest/run_futures_backtest.py --experiment <experiment_name>
 ```
 
 ## 품질 검증 (통합)
 
 ```bash
 # 전체 검증 (Ruff + PyRight + Pytest) - 권장
-poetry run python validate_project.py
+uv run python validate_project.py
 
 # 테스트 + 커버리지만 (Ruff · PyRight 는 돌지 않는다)
-poetry run python validate_project.py --cov
+uv run python validate_project.py --cov
 
 # 테스트만 실행
-poetry run python validate_project.py --only-tests
+uv run python validate_project.py --only-tests
 
 # Ruff 린트만 실행
-poetry run python validate_project.py --only-lint
+uv run python validate_project.py --only-lint
 
 # PyRight 타입 체크만 실행
-poetry run python validate_project.py --only-pyright
+uv run python validate_project.py --only-pyright
 ```
 
 ## 테스트 (특정 모듈/파일)
 
 ```bash
 # qbt 특정 모듈만 테스트
-poetry run pytest tests/qbt/test_buffer_zone_run.py -v
+uv run pytest tests/qbt/test_buffer_zone_run.py -v
 
 # 특정 클래스만 테스트
-poetry run pytest tests/qbt/test_buffer_zone_run.py::TestRunBufferStrategy -v
+uv run pytest tests/qbt/test_buffer_zone_run.py::TestRunBufferStrategy -v
 
 # 실패한 테스트만 재실행
-poetry run pytest --lf -v
+uv run pytest --lf -v
 
 # 디버깅 모드 (print 출력 포함)
-poetry run pytest tests/qbt/test_xxx.py -s -vv
+uv run pytest tests/qbt/test_xxx.py -s -vv
 ```
 
 ## 코드 포맷
 
 ```bash
 # 포맷 적용 (마지막 단계에서만)
-poetry run black .
+uv run black .
 
 # ruff 자동 수정 (예외적 사용)
-poetry run ruff check --fix .
+uv run ruff check --fix .
 ```
 
 ## 커버리지
 
 ```bash
 # HTML 리포트 생성 (직접 pytest 사용)
-poetry run pytest --cov=src/qbt --cov-report=html tests/
+uv run pytest --cov=src/qbt --cov-report=html tests/
 # 결과: htmlcov/index.html 브라우저로 열기
 ```
 
@@ -159,11 +161,11 @@ poetry run pytest --cov=src/qbt --cov-report=html tests/
 ```bash
 (
   set -e
-  poetry run python scripts/backtest/run_single_backtest.py
-  poetry run python scripts/backtest/run_walkforward.py
-  poetry run python scripts/backtest/run_param_plateau_all.py
-  poetry run python scripts/backtest/run_portfolio_backtest.py
-  poetry run python scripts/backtest/run_futures_backtest.py
+  uv run python scripts/backtest/run_single_backtest.py
+  uv run python scripts/backtest/run_walkforward.py
+  uv run python scripts/backtest/run_param_plateau_all.py
+  uv run python scripts/backtest/run_portfolio_backtest.py
+  uv run python scripts/backtest/run_futures_backtest.py
 )
 ```
 

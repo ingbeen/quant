@@ -4,8 +4,8 @@
 --experiment 인자로 실행할 실험을 선택할 수 있다.
 
 실행 명령어:
-    poetry run python scripts/backtest/run_portfolio_backtest.py
-    poetry run python scripts/backtest/run_portfolio_backtest.py --experiment portfolio_d1
+    uv run python scripts/backtest/run_portfolio_backtest.py
+    uv run python scripts/backtest/run_portfolio_backtest.py --experiment portfolio_d1
 """
 
 import argparse

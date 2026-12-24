@@ -6,10 +6,10 @@ buffer_zone · buy_and_hold 의 CONFIGS에 등록된 전략의
 탭 구성: 요약 지표 · 시그널 차트(접기: 거래 내역 · 파라미터) · 구간별 성과 · 월별/연도별 수익률 히트맵.
 
 선행 스크립트:
-    poetry run python scripts/backtest/run_single_backtest.py
+    uv run python scripts/backtest/run_single_backtest.py
 
 실행 명령어:
-    poetry run streamlit run scripts/backtest/app_single_backtest.py
+    uv run streamlit run scripts/backtest/app_single_backtest.py
 """
 
 import json
@@ -355,7 +355,7 @@ def main() -> None:
 
     if not strategies:
         st.warning(
-            "결과 파일이 없습니다. 먼저 백테스트를 실행해주세요:\n\n" "```\npoetry run python scripts/backtest/run_single_backtest.py\n```"
+            "결과 파일이 없습니다. 먼저 백테스트를 실행해주세요:\n\n" "```\nuv run python scripts/backtest/run_single_backtest.py\n```"
         )
         st.stop()
 

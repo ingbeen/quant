@@ -7,10 +7,10 @@
 확정값 마커와 고원 구간 하이라이트를 제공한다.
 
 선행 스크립트:
-    poetry run python scripts/backtest/run_param_plateau_all.py
+    uv run python scripts/backtest/run_param_plateau_all.py
 
 실행 명령어:
-    poetry run streamlit run scripts/backtest/app_parameter_stability.py
+    uv run streamlit run scripts/backtest/app_parameter_stability.py
 """
 
 from typing import cast

@@ -6,8 +6,8 @@
 끝날까지 자른다. 끝날 · 기간만 견주므로 같은 기준일로 다시 받은 시세는 가리지 못한다 — 그때는 다시 돌리는 순서(docs/COMMANDS.md)대로 돈다.
 
 실행 명령어:
-    poetry run python scripts/backtest/run_futures_backtest.py
-    poetry run python scripts/backtest/run_futures_backtest.py --experiment futures_commodity_trend_ls
+    uv run python scripts/backtest/run_futures_backtest.py
+    uv run python scripts/backtest/run_futures_backtest.py --experiment futures_commodity_trend_ls
 """
 
 import argparse

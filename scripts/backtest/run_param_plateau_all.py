@@ -8,9 +8,9 @@
 최종 집계 CSV만 생성한다.
 
 실행 명령어:
-    poetry run python scripts/backtest/run_param_plateau_all.py
-    poetry run python scripts/backtest/run_param_plateau_all.py --experiment hold_days
-    poetry run python scripts/backtest/run_param_plateau_all.py --experiment sell_buffer
+    uv run python scripts/backtest/run_param_plateau_all.py
+    uv run python scripts/backtest/run_param_plateau_all.py --experiment hold_days
+    uv run python scripts/backtest/run_param_plateau_all.py --experiment sell_buffer
 """
 
 import argparse

@@ -294,7 +294,7 @@ signal.csv 시작일이 1999-12-21 인 것은 SMA200 워밍업 199행이 NaN 이
 ### 실행
 
 ```bash
-poetry run python docs/research/late_entry_rally_opportunities.py --asset qqq
+uv run python docs/research/late_entry_rally_opportunities.py --asset qqq
 ```
 
 출력 순서는 트레이드별 기회 목록 → 휩소로 제외된 신호 → 전체/2번째 이후 요약 통계 →

@@ -5,10 +5,10 @@ run_walkforward.py의 2-Mode(Dynamic/Fully Fixed) WFO 결과를
 워크포워드 결과가 있는 전략을 나란히 비교하는 통합 뷰를 제공한다.
 
 선행 스크립트:
-    poetry run python scripts/backtest/run_walkforward.py
+    uv run python scripts/backtest/run_walkforward.py
 
 실행 명령어:
-    poetry run streamlit run scripts/backtest/app_walkforward.py
+    uv run streamlit run scripts/backtest/app_walkforward.py
 
 화면 구성 (전략 통합 뷰):
 - 모드별 요약 비교: 전략 × 모드(Dynamic/Fixed) 열의 표
@@ -700,7 +700,7 @@ def main() -> None:
             "WFO 결과가 존재하는 전략이 없습니다.\n\n"
             "먼저 워크포워드 검증을 실행하세요:\n"
             "```bash\n"
-            "poetry run python scripts/backtest/run_walkforward.py\n"
+            "uv run python scripts/backtest/run_walkforward.py\n"
             "```"
         )
         st.stop()

@@ -1,32 +1,40 @@
-[tool.poetry]
+[project]
 name = "quant-backtest"
-authors = ["Yubeen"]
 version = "0.1.0"
 description = "Stock backtesting framework"
-packages = [
-    {include = "qbt", from = "src"},
+authors = [{ name = "Yubeen" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pandas>=2.0.0,<3",
+    "streamlit>=1.30.0,<2",
+    "plotly>=5.18.0,<6",
+    "streamlit-lightweight-charts-v5",
 ]
 
-[tool.poetry.dependencies]
-python = "~3.12"
-pandas = "^2.0.0"
-streamlit = "^1.30.0"
-plotly = "^5.18.0"
-streamlit-lightweight-charts-v5 = {path = "vendor/streamlit-lightweight-charts-v5", develop = true}
-
-[tool.poetry.group.dev.dependencies]
-black = "^23.0.0"
-ruff = "^0.8.0"
-pandas-stubs = "^2.0.0"
-pytest = "^9.0.2"
-pytest-cov = "^7.0.0"
-freezegun = "^1.5.5"
-plotly-stubs = "^0.1.2"
-pyright = "^1.1.407"
+[dependency-groups]
+dev = [
+    "black>=23.0.0,<24",
+    "ruff>=0.8.0,<0.9",
+    "pandas-stubs>=2.0.0,<3",
+    "pytest>=9.0.2,<10",
+    "pytest-cov>=7.0.0,<8",
+    "freezegun>=1.5.5,<2",
+    "plotly-stubs>=0.1.2,<0.2",
+    "pyright>=1.1.407,<2",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["uv_build>=0.13.8,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv]
+python-preference = "only-managed"
+
+[tool.uv.build-backend]
+module-name = "qbt"
+
+[tool.uv.sources]
+streamlit-lightweight-charts-v5 = { path = "vendor/streamlit-lightweight-charts-v5", editable = true }
 
 [tool.black]
 line-length = 120

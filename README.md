@@ -27,7 +27,7 @@ Claude Code에 매번 컨텍스트를 설명하면 같은 실수를 반복하고
 - **시각화**: Plotly, Streamlit, lightweight-charts (`streamlit-lightweight-charts-v5` 포크 — `vendor/`)
 - **코드 품질**: PyRight (strict for `src/`), Ruff, Black
 - **테스트**: pytest, pytest-cov
-- **의존성 관리**: Poetry
+- **의존성 관리**: uv
 
 ## 퀀트 비즈니스 로직
 

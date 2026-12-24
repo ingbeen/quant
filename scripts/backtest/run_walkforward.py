@@ -5,9 +5,9 @@
 --strategy 인자로 실행할 전략을 선택할 수 있습니다 (기본값: all).
 
 실행 명령어:
-    poetry run python scripts/backtest/run_walkforward.py
-    poetry run python scripts/backtest/run_walkforward.py --strategy buffer_zone_tqqq
-    poetry run python scripts/backtest/run_walkforward.py --strategy buffer_zone_qqq
+    uv run python scripts/backtest/run_walkforward.py
+    uv run python scripts/backtest/run_walkforward.py --strategy buffer_zone_tqqq
+    uv run python scripts/backtest/run_walkforward.py --strategy buffer_zone_qqq
 """
 
 import argparse

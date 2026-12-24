@@ -19,8 +19,8 @@
 배경과 결론 해석은 같은 폴더의 `QQQ_지연진입_연구.md` 참고.
 
 실행:
-    poetry run python docs/research/late_entry_rally_opportunities.py
-    poetry run python docs/research/late_entry_rally_opportunities.py --asset gld
+    uv run python docs/research/late_entry_rally_opportunities.py
+    uv run python docs/research/late_entry_rally_opportunities.py --asset gld
 """
 
 from __future__ import annotations
