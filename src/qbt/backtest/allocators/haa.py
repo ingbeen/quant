@@ -58,7 +58,7 @@ class HaaAllocator:
             return None
 
         defensive = max(HAA_DEFENSIVE_ASSET_IDS, key=lambda key: scores[key])
-        weights = {key: 0.0 for key in HAA_ASSET_IDS}
+        weights: dict[str, float] = dict.fromkeys(HAA_ASSET_IDS, 0.0)
         if scores[HAA_CANARY_SERIES_ID] <= 0:
             weights[defensive] = 1.0
             return weights

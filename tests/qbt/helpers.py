@@ -102,7 +102,7 @@ def make_portfolio_config(
     """
     if target_weights is None:
         equal_weight = 1.0 / len(asset_paths)
-        target_weights = {aid: equal_weight for aid in asset_paths}
+        target_weights = dict.fromkeys(asset_paths, equal_weight)
 
     slots = tuple(
         AssetSlotConfig(

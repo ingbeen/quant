@@ -937,7 +937,7 @@ class TestLedgerValidationRules:
     @pytest.mark.parametrize(
         "defect",
         [
-            pytest.param(lambda planned, cash: {m: 0.0 for m in planned}, id="skipped"),
+            pytest.param(lambda planned, cash: dict.fromkeys(planned, 0.0), id="skipped"),
             pytest.param(
                 lambda planned, cash: {m: (1.0 if v > 0 else -1.0 if v < 0 else 0.0) for m, v in planned.items()},
                 id="one_won",

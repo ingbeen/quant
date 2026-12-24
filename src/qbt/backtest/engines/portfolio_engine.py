@@ -401,10 +401,10 @@ def _create_books(
             asset_of_key={key: data.asset_of_key[key] for key in keys},
             cash=config.total_capital * method.target_weight,
             asset_states={key: AssetState(position=0, signal_state="sell") for key in keys},
-            entry_prices={key: 0.0 for key in keys},
-            entry_dates={key: None for key in keys},
-            entry_hold_days={key: 0 for key in keys},
-            realized_pnl={key: 0.0 for key in keys},
+            entry_prices=dict.fromkeys(keys, 0.0),
+            entry_dates=dict.fromkeys(keys),
+            entry_hold_days=dict.fromkeys(keys, 0),
+            realized_pnl=dict.fromkeys(keys, 0.0),
             targets={},
         )
         if isinstance(method, SlotMethodConfig):
@@ -415,7 +415,7 @@ def _create_books(
             book.targets = {key: data.slot_of_key[key].target_weight for key in keys}
         else:
             book.allocator = ALLOCATOR_REGISTRY[method.allocator_id].create_allocator(method)
-            book.targets = {key: 0.0 for key in keys}
+            book.targets = dict.fromkeys(keys, 0.0)
             book.allocator_data = {data.asset_of_key[key]: allocator_signal_dfs[key] for key in keys}
             book.allocator_data.update(data.series_dfs[method.method_id])
         books.append(book)

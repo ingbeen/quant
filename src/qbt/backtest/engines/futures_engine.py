@@ -475,7 +475,7 @@ def run_account(
     final_weights = (
         {a: float(units[k] * proxy_close[k, -1] / equity) for k, a in enumerate(asset_ids)}
         if wiped is None
-        else {a: 0.0 for a in asset_ids}
+        else dict.fromkeys(asset_ids, 0.0)
     )
     return AccountPath(
         dates=list(prices.dates[start_index:]),

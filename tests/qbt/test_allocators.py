@@ -197,7 +197,7 @@ class TestHaaRules:
         weights = _haa_weights({**_OFFENSIVE_DESCENDING, "bil": 0.001, "tip": 0.05})
 
         # Then
-        expected = {key: 0.0 for key in HAA_ASSET_IDS} | {"spy": 0.25, "iwm": 0.25, "vea": 0.25, "vwo": 0.25}
+        expected = dict.fromkeys(HAA_ASSET_IDS, 0.0) | {"spy": 0.25, "iwm": 0.25, "vea": 0.25, "vwo": 0.25}
         assert weights == pytest.approx(expected, abs=EPSILON)
 
     def test_negative_score_in_top_four_goes_defensive(self) -> None:
@@ -216,7 +216,7 @@ class TestHaaRules:
         weights = _haa_weights(scores)
 
         # Then
-        expected = {key: 0.0 for key in HAA_ASSET_IDS} | {"spy": 0.25, "iwm": 0.25, "bil": 0.50}
+        expected = dict.fromkeys(HAA_ASSET_IDS, 0.0) | {"spy": 0.25, "iwm": 0.25, "bil": 0.50}
         assert weights == pytest.approx(expected, abs=EPSILON)
 
     def test_ief_as_offensive_and_defensive_adds_up(self) -> None:
@@ -235,7 +235,7 @@ class TestHaaRules:
         weights = _haa_weights(scores)
 
         # Then
-        expected = {key: 0.0 for key in HAA_ASSET_IDS} | {"spy": 0.25, "iwm": 0.25, "ief": 0.50}
+        expected = dict.fromkeys(HAA_ASSET_IDS, 0.0) | {"spy": 0.25, "iwm": 0.25, "ief": 0.50}
         assert weights == pytest.approx(expected, abs=EPSILON)
 
     def test_ties_follow_list_order(self) -> None:
@@ -247,11 +247,11 @@ class TestHaaRules:
         Then: SPY · IWM · VEA · VWO 0.25 / IEF 1.0
         """
         # When
-        all_equal = _haa_weights({key: 0.05 for key in _OFFENSIVE_DESCENDING} | {"bil": 0.0, "tip": 0.05})
+        all_equal = _haa_weights(dict.fromkeys(_OFFENSIVE_DESCENDING, 0.05) | {"bil": 0.0, "tip": 0.05})
         defensive_tie = _haa_weights({**_OFFENSIVE_DESCENDING, "ief": 0.02, "bil": 0.02, "tip": -0.01})
 
         # Then
-        top_four = {key: 0.0 for key in HAA_ASSET_IDS} | {"spy": 0.25, "iwm": 0.25, "vea": 0.25, "vwo": 0.25}
+        top_four = dict.fromkeys(HAA_ASSET_IDS, 0.0) | {"spy": 0.25, "iwm": 0.25, "vea": 0.25, "vwo": 0.25}
         assert all_equal == pytest.approx(top_four, abs=EPSILON)
         assert defensive_tie["ief"] == pytest.approx(1.0, abs=EPSILON)
 

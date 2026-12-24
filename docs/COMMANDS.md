@@ -107,7 +107,7 @@ uv run python validate_project.py --cov
 # 테스트만 실행
 uv run python validate_project.py --only-tests
 
-# Ruff 린트만 실행
+# Ruff 만 실행 (린트 + 포맷 체크)
 uv run python validate_project.py --only-lint
 
 # PyRight 타입 체크만 실행
@@ -133,8 +133,8 @@ uv run pytest tests/qbt/test_xxx.py -s -vv
 ## 코드 포맷
 
 ```bash
-# 포맷 적용 (마지막 단계에서만)
-uv run black .
+# 포맷 적용 (품질 검증 직전에 — 어긋난 파일이 있으면 검증이 실패한다)
+uv run ruff format .
 
 # ruff 자동 수정 (예외적 사용)
 uv run ruff check --fix .

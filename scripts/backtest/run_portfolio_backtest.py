@@ -279,7 +279,7 @@ def _save_ledger_and_netting(result: PortfolioResult, ledger_path: Path, netting
     ledger_export = result.ledger_df.copy()
     money_cols = ["equity", "cash", "pnl", "cost", "transfers"]
     ledger_export = ledger_export.round(
-        {**{c: ROUND_CAPITAL for c in money_cols}, "share": ROUND_RATIO, "target_share": ROUND_RATIO}
+        {**dict.fromkeys(money_cols, ROUND_CAPITAL), "share": ROUND_RATIO, "target_share": ROUND_RATIO}
     )
     for col in money_cols:
         ledger_export[col] = ledger_export[col].astype(int)

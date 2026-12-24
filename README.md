@@ -12,7 +12,7 @@
 Claude Code에 매번 컨텍스트를 설명하면 같은 실수를 반복하고 코드 스타일이 흔들리는 문제를 관찰하여, **AI가 따라야 할 규칙과 작업 프로세스를 프로젝트 내부에 문서화**했습니다.
 
 - **AI 전용 가이드 계층화**: 루트 및 도메인별로 AI 가이드 문서(`CLAUDE.md`)를 계층화하여 운영하며, 작업 시작 전 해당 도메인 문서를 반드시 읽도록 강제
-- **TDD + 통합 검증**: 핵심 비즈니스 로직에 TDD를 적용하여 회귀를 자동 검증. 구현을 마치면 항상 통합 검증 스크립트(`validate_project.py`)를 실행하여 **린트 / 타입 / 테스트를 하나의 커맨드로 일괄 검증**
+- **TDD + 통합 검증**: 핵심 비즈니스 로직에 TDD를 적용하여 회귀를 자동 검증. 구현을 마치면 항상 통합 검증 스크립트(`validate_project.py`)를 실행하여 **린트 / 포맷 / 타입 / 테스트를 하나의 커맨드로 일괄 검증**
 
 ## 관련 저장소
 
@@ -25,7 +25,7 @@ Claude Code에 매번 컨텍스트를 설명하면 같은 실수를 반복하고
 - **언어 / 런타임**: Python 3.12 (`str | None` 문법)
 - **데이터 / 분석**: pandas
 - **시각화**: Plotly, Streamlit, lightweight-charts (`streamlit-lightweight-charts-v5` 포크 — `vendor/`)
-- **코드 품질**: PyRight (strict for `src/`), Ruff, Black
+- **코드 품질**: PyRight (strict for `src/`), Ruff (린트 · 포맷)
 - **테스트**: pytest, pytest-cov
 - **의존성 관리**: uv
 

@@ -7,7 +7,7 @@ AI가 실행하고 로그를 읽어 문제를 수정할 수 있도록 명확한 
 
 사용법:
     uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest)
-    uv run python validate_project.py --only-lint    # Ruff만 실행
+    uv run python validate_project.py --only-lint    # Ruff만 실행 (린트 + 포맷 체크)
     uv run python validate_project.py --only-pyright # PyRight만 실행
     uv run python validate_project.py --only-tests   # Pytest만 실행
     uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
@@ -47,6 +47,18 @@ def run_ruff() -> bool:
     """
     success = _run_tool(["uv", "run", "ruff", "check", "."]).returncode == 0
     print("[OK] Ruff 체크 통과" if success else "[FAIL] Ruff 체크 실패")
+    return success
+
+
+def run_ruff_format() -> bool:
+    """
+    Ruff 포맷 체크를 실행합니다. 파일은 고치지 않습니다.
+
+    Returns:
+        bool: 성공 여부
+    """
+    success = _run_tool(["uv", "run", "ruff", "format", "--check", "."]).returncode == 0
+    print("[OK] 포맷 체크 통과" if success else "[FAIL] 포맷 체크 실패 — `uv run ruff format .` 으로 고치세요")
     return success
 
 
@@ -110,7 +122,7 @@ def parse_args() -> argparse.Namespace:
         epilog="""
 사용 예시:
   uv run python validate_project.py                # 전체 실행 (Ruff + PyRight + Pytest)
-  uv run python validate_project.py --only-lint    # Ruff만 실행
+  uv run python validate_project.py --only-lint    # Ruff만 실행 (린트 + 포맷 체크)
   uv run python validate_project.py --only-pyright # PyRight만 실행
   uv run python validate_project.py --only-tests   # Pytest만 실행
   uv run python validate_project.py --cov          # Pytest + 커버리지만 실행
@@ -125,7 +137,7 @@ def parse_args() -> argparse.Namespace:
     only_group.add_argument(
         "--only-lint",
         action="store_true",
-        help="Ruff 린트 체크만 실행",
+        help="Ruff 린트 · 포맷 체크만 실행",
     )
     only_group.add_argument(
         "--only-pyright",
@@ -199,13 +211,19 @@ def main() -> int:
         section_num += 1
         results.append(("Ruff", run_ruff(), ""))
 
-    # 2. PyRight 실행
+    # 2. Ruff 포맷 실행
+    if should_run_lint:
+        print_section(f"{section_num}. Ruff 포맷 체크")
+        section_num += 1
+        results.append(("Format", run_ruff_format(), ""))
+
+    # 3. PyRight 실행
     if should_run_pyright:
         print_section(f"{section_num}. PyRight 타입 체크")
         section_num += 1
         results.append(("PyRight", run_pyright(), ""))
 
-    # 3. Pytest 실행
+    # 4. Pytest 실행
     if should_run_tests:
         print_section(f"{section_num}. Pytest 테스트")
         section_num += 1

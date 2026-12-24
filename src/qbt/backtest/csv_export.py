@@ -225,7 +225,7 @@ def round_signal_for_csv(df: pd.DataFrame) -> pd.DataFrame:
 
     가격(OHLC) · 이동평균(`ma_*`) · 밴드는 ROUND_PRICE, 전일대비%는 ROUND_PERCENT. 없는 열은 건너뛴다.
     """
-    decimals = {col: ROUND_PRICE for col in (COL_OPEN, COL_HIGH, COL_LOW, COL_CLOSE, *BUFFER_BAND_COLUMNS)}
+    decimals = dict.fromkeys((COL_OPEN, COL_HIGH, COL_LOW, COL_CLOSE, *BUFFER_BAND_COLUMNS), ROUND_PRICE)
     decimals.update({col: ROUND_PRICE for col in df.columns if col.startswith("ma_")})
-    decimals.update({col: ROUND_PERCENT for col in OHLC_CHANGE_PCT_COLUMNS})
+    decimals.update(dict.fromkeys(OHLC_CHANGE_PCT_COLUMNS, ROUND_PERCENT))
     return df.round(decimals)
