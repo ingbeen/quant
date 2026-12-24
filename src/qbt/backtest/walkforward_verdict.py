@@ -51,7 +51,9 @@ def _window_label(idx: float) -> str:
 
 
 # 4P 는 전 기간을 보고 정했으므로 OOS 구간도 4P 에게는 본 구간이다 — 4P 가 앞서는 것만으로 동결의 근거가 되지 않는다
-_HINDSIGHT_NOTE = "다만 4P 는 전 기간을 보고 정한 값이라 이 비교는 4P 에 유리하고, 4P 를 확정한 뒤의 구간에서만 독립적인 점검입니다."
+_HINDSIGHT_NOTE = (
+    "다만 4P 는 전 기간을 보고 정한 값이라 이 비교는 4P 에 유리하고, 4P 를 확정한 뒤의 구간에서만 독립적인 점검입니다."
+)
 
 
 def _describe_cagr_gap(dynamic_cagr: float, fixed_cagr: float) -> tuple[str, str]:
@@ -74,7 +76,9 @@ def _describe_cagr_gap(dynamic_cagr: float, fixed_cagr: float) -> tuple[str, str
         return summary, detail
 
     if gap > 0:
-        summary = "**Dynamic이 Fully Fixed(4P)를 앞섭니다.** 4P 에 유리한 비교인데도 윈도우마다 다시 고른 쪽이 앞섰습니다."
+        summary = (
+            "**Dynamic이 Fully Fixed(4P)를 앞섭니다.** 4P 에 유리한 비교인데도 윈도우마다 다시 고른 쪽이 앞섰습니다."
+        )
         detail = f"{detail_head} {_LABEL_DYNAMIC}이 {abs_gap:.2f}%p 높습니다."
         return summary, detail
 
@@ -129,7 +133,10 @@ def _describe_profit_concentration(mode: Mapping[str, Any]) -> str:
             f"PC 최대 {pc:.2f}{where} — 기준 {PC_CONCENTRATION_THRESHOLD} 이상으로 수익이 특정 윈도우에 집중되어 있습니다. "
             "특정 구간 의존성이 크다는 점에서 리스크 요인으로 해석해야 합니다."
         )
-    return f"PC 최대 {pc:.2f}{where} — 기준 {PC_CONCENTRATION_THRESHOLD} 미만으로 " "수익이 비교적 고르게 분산되어 있어 양호합니다."
+    return (
+        f"PC 최대 {pc:.2f}{where} — 기준 {PC_CONCENTRATION_THRESHOLD} 미만으로 "
+        "수익이 비교적 고르게 분산되어 있어 양호합니다."
+    )
 
 
 def _render_blocks(blocks: list[str]) -> str:
@@ -232,9 +239,13 @@ def build_is_vs_oos_verdict(windows_by_label: Mapping[str, pd.DataFrame]) -> str
         if negative == 0 and stronger * 2 >= total:
             lines.append("- IS에서만 좋고 OOS에서 무너지는 붕괴 패턴은 나타나지 않습니다.")
         elif negative * 2 >= total:
-            lines.append("- 음수 윈도우가 절반 이상이므로, 특정 국면에서 전략이 버티지 못한다는 점을 감안해 보수적으로 해석해야 합니다.")
+            lines.append(
+                "- 음수 윈도우가 절반 이상이므로, 특정 국면에서 전략이 버티지 못한다는 점을 감안해 보수적으로 해석해야 합니다."
+            )
         else:
-            lines.append("- 윈도우별 편차는 있으나 전 구간이 무너지는 형태는 아니므로, 과최적화 여부를 판정하는 보조 자료로 봅니다.")
+            lines.append(
+                "- 윈도우별 편차는 있으나 전 구간이 무너지는 형태는 아니므로, 과최적화 여부를 판정하는 보조 자료로 봅니다."
+            )
 
         blocks.append("\n".join(lines))
 
@@ -266,7 +277,9 @@ def build_param_drift_verdict(summaries_by_label: Mapping[str, Mapping[str, Any]
         if stable_count == len(WFO_PARAM_SPECS):
             lines.append("- 네 파라미터 모두 전 윈도우에서 동일하게 선택되어, 고정 파라미터 사용의 근거가 됩니다.")
         elif stable_count == 0:
-            lines.append("- 모든 파라미터가 윈도우에 따라 달라집니다. 파라미터 안정성이 낮으므로 고정값 사용은 신중해야 합니다.")
+            lines.append(
+                "- 모든 파라미터가 윈도우에 따라 달라집니다. 파라미터 안정성이 낮으므로 고정값 사용은 신중해야 합니다."
+            )
         else:
             lines.append(
                 f"- 네 파라미터 중 {stable_count}개는 전 구간 고정이고 나머지는 구간에 따라 달라집니다. "

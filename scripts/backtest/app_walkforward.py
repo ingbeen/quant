@@ -677,7 +677,9 @@ def main() -> None:
     )
 
     st.title("WFO 결과 시각화 대시보드")
-    st.markdown("워크포워드 검증(Walk-Forward Optimization) 2-Mode(Dynamic / Fully Fixed) 결과를 전략별로 나란히 비교합니다.")
+    st.markdown(
+        "워크포워드 검증(Walk-Forward Optimization) 2-Mode(Dynamic / Fully Fixed) 결과를 전략별로 나란히 비교합니다."
+    )
 
     # 읽기 가이드
     st.markdown(

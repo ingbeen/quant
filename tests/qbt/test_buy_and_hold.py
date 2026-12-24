@@ -263,9 +263,9 @@ class TestCreateRunner:
         assert "open_position" in result.summary, "B&H는 항상 open_position이 있어야 함"
         open_pos = result.summary["open_position"]
         # 2번째 날이 entry_date여야 함 (i=0에서 신호 → i=1에서 체결)
-        assert open_pos["entry_date"] == str(
-            date(2023, 1, 2)
-        ), f"B&H 첫 매수는 시계열 2번째 날(2023-01-02)이어야 합니다. 실제: {open_pos['entry_date']}"
+        assert open_pos["entry_date"] == str(date(2023, 1, 2)), (
+            f"B&H 첫 매수는 시계열 2번째 날(2023-01-02)이어야 합니다. 실제: {open_pos['entry_date']}"
+        )
 
 
 class TestBuyAndHoldConfigs:

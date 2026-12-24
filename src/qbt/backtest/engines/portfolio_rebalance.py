@@ -168,7 +168,8 @@ def is_last_trading_day_of_month(trade_dates: list[date], i: int) -> bool:
     """
     if not 0 <= i < len(trade_dates):
         raise ValueError(
-            f"거래일 인덱스가 범위를 벗어났습니다: i={i}, 거래일 수={len(trade_dates)} " f"(0 이상 {len(trade_dates)} 미만의 인덱스를 넘겨야 합니다)"
+            f"거래일 인덱스가 범위를 벗어났습니다: i={i}, 거래일 수={len(trade_dates)} "
+            f"(0 이상 {len(trade_dates)} 미만의 인덱스를 넘겨야 합니다)"
         )
     if i == len(trade_dates) - 1:
         return False

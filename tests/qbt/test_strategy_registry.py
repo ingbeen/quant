@@ -109,9 +109,9 @@ class TestStrategySpecCreateStrategy:
         strategy = spec.create_strategy(slot)
 
         # Then
-        assert isinstance(
-            strategy, BufferZoneStrategy
-        ), f"buffer_zone spec.create_strategy()는 BufferZoneStrategy를 반환해야 합니다. 실제: {type(strategy)}"
+        assert isinstance(strategy, BufferZoneStrategy), (
+            f"buffer_zone spec.create_strategy()는 BufferZoneStrategy를 반환해야 합니다. 실제: {type(strategy)}"
+        )
 
     def test_buy_and_hold_creates_buy_and_hold_strategy(self) -> None:
         """
@@ -130,9 +130,9 @@ class TestStrategySpecCreateStrategy:
         strategy = spec.create_strategy(slot)
 
         # Then
-        assert isinstance(
-            strategy, BuyAndHoldStrategy
-        ), f"buy_and_hold spec.create_strategy()는 BuyAndHoldStrategy를 반환해야 합니다. 실제: {type(strategy)}"
+        assert isinstance(strategy, BuyAndHoldStrategy), (
+            f"buy_and_hold spec.create_strategy()는 BuyAndHoldStrategy를 반환해야 합니다. 실제: {type(strategy)}"
+        )
 
 
 # ============================================================================

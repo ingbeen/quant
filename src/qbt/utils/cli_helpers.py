@@ -45,7 +45,9 @@ def cli_exception_handler(func: Callable[[], int]) -> Callable[[], int]:
 
         try:
             if not STORAGE_DIR.is_dir():
-                raise FileNotFoundError(f"저장소 루트에서 실행하세요 — 현재 위치({Path.cwd()})에 '{STORAGE_DIR}' 폴더가 없습니다")
+                raise FileNotFoundError(
+                    f"저장소 루트에서 실행하세요 — 현재 위치({Path.cwd()})에 '{STORAGE_DIR}' 폴더가 없습니다"
+                )
             return func(*args, **kwargs)
 
         except Exception:

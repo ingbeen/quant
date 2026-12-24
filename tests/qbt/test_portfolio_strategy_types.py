@@ -172,7 +172,9 @@ class TestStrategyTypeBehavior:
 
         # Then: 전체 기간 포지션 없음
         equity_df = result.equity_df
-        assert (equity_df["asset_b_value"] == 0).all(), "strategy_id='buffer_zone' 자산은 매수 신호 없이 포지션을 가지면 안 됨"
+        assert (equity_df["asset_b_value"] == 0).all(), (
+            "strategy_id='buffer_zone' 자산은 매수 신호 없이 포지션을 가지면 안 됨"
+        )
         assert result.trades_df.empty, "strategy_id='buffer_zone' 자산은 신호 없으면 거래가 없어야 함"
 
     def test_buy_and_hold_does_not_sell_on_signal(self, tmp_path: Path, create_csv_file):
@@ -216,11 +218,13 @@ class TestStrategyTypeBehavior:
         # Then: 마지막 날 포지션 보유 (매도 신호 무시)
         equity_df = result.equity_df
         last_value = float(equity_df["asset_c_value"].iloc[-1])
-        assert last_value > 0, f"strategy_id='buy_and_hold' 자산은 매도 신호에도 포지션을 유지해야 함, 실제: {last_value}"
+        assert last_value > 0, (
+            f"strategy_id='buy_and_hold' 자산은 매도 신호에도 포지션을 유지해야 함, 실제: {last_value}"
+        )
 
         # 완료된 거래(entry + exit) 없음
         assert result.trades_df.empty, (
-            f"strategy_id='buy_and_hold' 자산은 매도 기록이 없어야 함, " f"실제 거래 수: {len(result.trades_df)}"
+            f"strategy_id='buy_and_hold' 자산은 매도 기록이 없어야 함, 실제 거래 수: {len(result.trades_df)}"
         )
 
     def test_no_trades_keeps_trade_record_columns(self, tmp_path: Path, create_csv_file):
@@ -293,9 +297,9 @@ class TestStrategyTypeBehavior:
         )
 
         # Then: 기본값 "buffer_zone"
-        assert (
-            slot.strategy_id == "buffer_zone"
-        ), f"AssetSlotConfig.strategy_id 기본값은 'buffer_zone'이어야 함, 실제: {slot.strategy_id}"
+        assert slot.strategy_id == "buffer_zone", (
+            f"AssetSlotConfig.strategy_id 기본값은 'buffer_zone'이어야 함, 실제: {slot.strategy_id}"
+        )
 
     def test_params_json_includes_strategy_type_flag(self, tmp_path: Path, create_csv_file):
         """
@@ -333,5 +337,5 @@ class TestStrategyTypeBehavior:
         assert len(assets_json) == 1, "자산이 1개이어야 함"
         assert "strategy_id" in assets_json[0], "params_json[asset_slots][0]에 strategy_id 키가 있어야 함"
         assert assets_json[0]["strategy_id"] == "buy_and_hold", (
-            f"strategy_id='buy_and_hold'가 params_json에 반영되어야 함, " f"실제: {assets_json[0].get('strategy_id')}"
+            f"strategy_id='buy_and_hold'가 params_json에 반영되어야 함, 실제: {assets_json[0].get('strategy_id')}"
         )

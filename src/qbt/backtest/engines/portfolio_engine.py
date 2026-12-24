@@ -314,7 +314,9 @@ def planned_start_dates(
     for config in configs:
         start = config.min_start_date if config.min_start_date is not None else shared
         if start is None:
-            raise RuntimeError(f"내부 불변조건 위반: 시작일 없는 실험 {config.experiment_name} 이 있는데 함께 시작할 날이 없습니다")
+            raise RuntimeError(
+                f"내부 불변조건 위반: 시작일 없는 실험 {config.experiment_name} 이 있는데 함께 시작할 날이 없습니다"
+            )
         planned[config.experiment_name] = start
     return planned
 
@@ -375,7 +377,8 @@ def _read_saved_period(summary_path: Path) -> tuple[date, date] | None:
     except (KeyError, TypeError, ValueError) as e:
         # JSONDecodeError · UnicodeDecodeError 도 ValueError — 쓰다 끊긴 파일 · 옛 형식
         raise ValueError(
-            f"저장 결과 {summary_path} 의 기간을 읽을 수 없습니다({e!r}) — 쓰다 끊겼거나 옛 형식입니다. " "--experiment 없이 전체를 돌려 다시 만드세요"
+            f"저장 결과 {summary_path} 의 기간을 읽을 수 없습니다({e!r}) — 쓰다 끊겼거나 옛 형식입니다. "
+            "--experiment 없이 전체를 돌려 다시 만드세요"
         ) from e
 
 
@@ -872,7 +875,8 @@ def run_portfolio_backtest(config: PortfolioConfig, start_date: date | None = No
     }
 
     logger.debug(
-        f"포트폴리오 백테스트 완료: {config.experiment_name}, " f"총 거래={len(trades_df)}, 총 수익률={summary['total_return_pct']:.2f}%"
+        f"포트폴리오 백테스트 완료: {config.experiment_name}, "
+        f"총 거래={len(trades_df)}, 총 수익률={summary['total_return_pct']:.2f}%"
     )
 
     return PortfolioResult(

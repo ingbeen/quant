@@ -102,4 +102,6 @@ def get_futures_config(experiment_name: str) -> FuturesExperimentConfig:
     for config in FUTURES_CONFIGS:
         if config.experiment_name == experiment_name:
             return config
-    raise ValueError(f"등록되지 않은 선물 대리 실험입니다: {experiment_name} — 등록 목록 {[c.experiment_name for c in FUTURES_CONFIGS]}")
+    raise ValueError(
+        f"등록되지 않은 선물 대리 실험입니다: {experiment_name} — 등록 목록 {[c.experiment_name for c in FUTURES_CONFIGS]}"
+    )

@@ -95,7 +95,9 @@ class TestQQQTQQQSharedSignal:
         # 마지막 매도(exit)의 날짜가 동일해야 함 (공유 시그널로 동시 청산)
         qqq_last_exit = qqq_trades["exit_date"].max()
         tqqq_last_exit = tqqq_trades["exit_date"].max()
-        assert qqq_last_exit == tqqq_last_exit, f"QQQ({qqq_last_exit})와 TQQQ({tqqq_last_exit})의 마지막 매도 날짜가 동일해야 함"
+        assert qqq_last_exit == tqqq_last_exit, (
+            f"QQQ({qqq_last_exit})와 TQQQ({tqqq_last_exit})의 마지막 매도 날짜가 동일해야 함"
+        )
 
 
 class TestSignalAndTradeDataSeparation:
@@ -207,9 +209,13 @@ class TestMonthEndRebalanceCheckDay:
         ]
 
         # When & Then
-        assert is_last_trading_day_of_month(trade_dates, 0) is False, "2024-01-30: 다음 거래일도 1월이므로 False이어야 함"
+        assert is_last_trading_day_of_month(trade_dates, 0) is False, (
+            "2024-01-30: 다음 거래일도 1월이므로 False이어야 함"
+        )
         assert is_last_trading_day_of_month(trade_dates, 1) is True, "2024-01-31: 다음 거래일이 2월이므로 True이어야 함"
-        assert is_last_trading_day_of_month(trade_dates, 2) is False, "2024-02-01: 다음 거래일도 2월이므로 False이어야 함"
+        assert is_last_trading_day_of_month(trade_dates, 2) is False, (
+            "2024-02-01: 다음 거래일도 2월이므로 False이어야 함"
+        )
 
     def test_last_row_is_false(self):
         """
@@ -223,7 +229,9 @@ class TestMonthEndRebalanceCheckDay:
         trade_dates = [date(2024, 1, 30), date(2024, 1, 31)]
 
         # When & Then
-        assert is_last_trading_day_of_month(trade_dates, 1) is False, "마지막 행은 다음 거래일이 없으므로 False이어야 함"
+        assert is_last_trading_day_of_month(trade_dates, 1) is False, (
+            "마지막 행은 다음 거래일이 없으므로 False이어야 함"
+        )
 
     def test_true_when_next_row_is_same_month_of_later_year(self):
         """
@@ -238,7 +246,9 @@ class TestMonthEndRebalanceCheckDay:
         trade_dates = [date(2008, 3, 28), date(2008, 3, 31), date(2009, 3, 2)]
 
         # When & Then
-        assert is_last_trading_day_of_month(trade_dates, 1) is True, "2008-03-31 다음 거래일이 2009-03 이므로 True이어야 함"
+        assert is_last_trading_day_of_month(trade_dates, 1) is True, (
+            "2008-03-31 다음 거래일이 2009-03 이므로 True이어야 함"
+        )
 
     @pytest.mark.parametrize("index", [-1, 3])
     def test_out_of_range_index_raises(self, index: int):
@@ -319,7 +329,9 @@ class TestMonthEndRebalanceSchedule:
         # Then
         equity_df = result.equity_df
         rebalanced_dates = list(equity_df.loc[equity_df["rebalanced"], COL_DATE])
-        assert rebalanced_dates == [date(2024, 2, 1)], f"리밸런싱은 2024-02-01 하루뿐이어야 함 (실제: {rebalanced_dates})"
+        assert rebalanced_dates == [date(2024, 2, 1)], (
+            f"리밸런싱은 2024-02-01 하루뿐이어야 함 (실제: {rebalanced_dates})"
+        )
 
     def test_no_rebalance_on_month_end_within_threshold(self, tmp_path: Path, create_csv_file):
         """
@@ -336,7 +348,9 @@ class TestMonthEndRebalanceSchedule:
         # Then
         equity_df = result.equity_df
         rebalanced_dates = list(equity_df.loc[equity_df["rebalanced"], COL_DATE])
-        assert rebalanced_dates == [], f"편차 7% 는 임계값 10% 이하이므로 리밸런싱이 없어야 함 (실제: {rebalanced_dates})"
+        assert rebalanced_dates == [], (
+            f"편차 7% 는 임계값 10% 이하이므로 리밸런싱이 없어야 함 (실제: {rebalanced_dates})"
+        )
 
     def test_check_day_logged_on_month_end(self, tmp_path: Path, create_csv_file):
         """
@@ -369,7 +383,9 @@ class TestMonthEndRebalanceSchedule:
         # Then
         state_log_df = result.state_log_df
         rebalanced_dates = list(state_log_df.loc[state_log_df["rebalanced"], COL_DATE])
-        assert rebalanced_dates == [date(2024, 2, 1)], f"리밸런싱 표시는 2024-02-01 하루뿐이어야 함 (실제: {rebalanced_dates})"
+        assert rebalanced_dates == [date(2024, 2, 1)], (
+            f"리밸런싱 표시는 2024-02-01 하루뿐이어야 함 (실제: {rebalanced_dates})"
+        )
         reasons = state_log_df.loc[state_log_df["rebalance_reason"] != "", [COL_DATE, "rebalance_reason"]]
         assert list(reasons.itertuples(index=False, name=None)) == [(date(2024, 2, 1), REBALANCE_REASON_MONTHLY)]
 
@@ -438,9 +454,9 @@ class TestEnteringAssetOnCheckDay:
         rebalanced_dates = list(equity_df.loc[equity_df["rebalanced"], COL_DATE])
         assert rebalanced_dates == [], f"진입 자산만으로는 리밸런싱이 없어야 함 (실제: {rebalanced_dates})"
         assert self._shares_on(result, "a", date(2024, 2, 1)) > 0, "a 는 2024-02-01 시가에 진입해야 함"
-        assert self._shares_on(result, "b", date(2024, 2, 1)) == self._shares_on(
-            result, "b", date(2024, 1, 31)
-        ), "b 는 편차 10% 이하이므로 주수가 그대로여야 함"
+        assert self._shares_on(result, "b", date(2024, 2, 1)) == self._shares_on(result, "b", date(2024, 1, 31)), (
+            "b 는 편차 10% 이하이므로 주수가 그대로여야 함"
+        )
 
     def test_all_assets_rebalanced_when_other_exceeds_threshold(self, tmp_path: Path, create_csv_file):
         """
@@ -458,9 +474,9 @@ class TestEnteringAssetOnCheckDay:
         rebalanced_dates = list(equity_df.loc[equity_df["rebalanced"], COL_DATE])
         assert rebalanced_dates == [date(2024, 2, 1)], f"리밸런싱은 2024-02-01 하루여야 함 (실제: {rebalanced_dates})"
         assert self._shares_on(result, "a", date(2024, 2, 1)) > 0, "a 는 2024-02-01 시가에 진입해야 함"
-        assert self._shares_on(result, "b", date(2024, 2, 1)) < self._shares_on(
-            result, "b", date(2024, 1, 31)
-        ), "b 는 편차 12.9% 이므로 줄여야 함"
+        assert self._shares_on(result, "b", date(2024, 2, 1)) < self._shares_on(result, "b", date(2024, 1, 31)), (
+            "b 는 편차 12.9% 이므로 줄여야 함"
+        )
 
 
 class TestB1CashBuffer:
@@ -524,9 +540,9 @@ class TestB1CashBuffer:
         # 최초 완전투자 이후 cash ≈ total_capital × 0.14
         first_invested_cash = invested_rows["cash"].iloc[0]
         expected_cash = total_capital * 0.14
-        assert first_invested_cash == pytest.approx(
-            expected_cash, rel=0.05
-        ), f"초기 현금이 total × 14% ≈ {expected_cash:,.0f}이어야 함 (현재: {first_invested_cash:,.0f})"
+        assert first_invested_cash == pytest.approx(expected_cash, rel=0.05), (
+            f"초기 현금이 total × 14% ≈ {expected_cash:,.0f}이어야 함 (현재: {first_invested_cash:,.0f})"
+        )
 
 
 # ============================================================================
@@ -768,7 +784,9 @@ class TestC1FullCashOnSell:
         assert last_row["tqqq_value"] == pytest.approx(0.0, abs=0.01), "TQQQ 매도 후 value = 0이어야 함"
 
         # 매도 후 equity = cash (포지션 없으므로 전액 현금)
-        assert last_row["equity"] == pytest.approx(last_row["cash"], abs=0.01), "매도 후 equity와 cash가 같아야 함 (전액 현금화)"
+        assert last_row["equity"] == pytest.approx(last_row["cash"], abs=0.01), (
+            "매도 후 equity와 cash가 같아야 함 (전액 현금화)"
+        )
 
         # trades_df에 두 자산의 거래가 각각 존재해야 함
         trades = result.trades_df
@@ -822,7 +840,7 @@ class TestStartDateConstraint:
         # Then: equity_df 첫 날짜 >= constrained_start
         first_date = result.equity_df[COL_DATE].iloc[0]
         assert first_date >= constrained_start, (
-            f"start_date={constrained_start} 지정 시 equity_df 첫 날짜({first_date})가 " f"start_date 이상이어야 함"
+            f"start_date={constrained_start} 지정 시 equity_df 첫 날짜({first_date})가 start_date 이상이어야 함"
         )
 
     def test_start_date_none_uses_natural_start(self, tmp_path: Path, create_csv_file):
@@ -852,7 +870,7 @@ class TestStartDateConstraint:
         first_date_no = result_no_date.equity_df[COL_DATE].iloc[0]
         first_date_none = result_none.equity_df[COL_DATE].iloc[0]
         assert first_date_no == first_date_none, (
-            f"start_date=None과 미전달 시 첫 날짜가 동일해야 함 " f"(미전달={first_date_no}, None={first_date_none})"
+            f"start_date=None과 미전달 시 첫 날짜가 동일해야 함 (미전달={first_date_no}, None={first_date_none})"
         )
 
 
@@ -924,7 +942,9 @@ class TestComputeEffectiveStartDate:
         effective_start = compute_portfolio_effective_start_date(config)
 
         # Then 1: SMA 워밍업으로 유효 시작일이 데이터 시작일보다 이후이어야 함
-        assert effective_start > data_start, f"SMA 워밍업으로 유효 시작일({effective_start})이 " f"데이터 시작일({data_start})보다 이후여야 함"
+        assert effective_start > data_start, (
+            f"SMA 워밍업으로 유효 시작일({effective_start})이 데이터 시작일({data_start})보다 이후여야 함"
+        )
 
         # Then 2: run_portfolio_backtest()의 equity_df 첫 날짜와 일치해야 함 (핵심 계약)
         result = run_portfolio_backtest(config)
@@ -1141,7 +1161,9 @@ class TestAssetPnlColumns:
         last_row = result.equity_df.iloc[-1]
         # value = 0이면 포지션 없음 → unrealized_pnl = 0
         if last_row["qqq_value"] == pytest.approx(0.0, abs=0.01):
-            assert last_row["qqq_unrealized_pnl"] == pytest.approx(0.0, abs=0.01), "포지션 없으면 unrealized_pnl = 0이어야 함"
+            assert last_row["qqq_unrealized_pnl"] == pytest.approx(0.0, abs=0.01), (
+                "포지션 없으면 unrealized_pnl = 0이어야 함"
+            )
             # 거래가 있었으므로 realized_pnl은 0이 아님
             assert last_row["qqq_realized_pnl"] != pytest.approx(0.0, abs=0.01), "매도 후 realized_pnl이 유지되어야 함"
 

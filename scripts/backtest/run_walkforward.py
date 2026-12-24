@@ -377,7 +377,7 @@ def main() -> int:
 
         # 3-1. 데이터 로딩
         signal_df, trade_df = load_signal_trade_pair(config.signal_data_path, config.trade_data_path)
-        logger.debug(f"데이터 로딩 완료: {signal_df[COL_DATE].min()} ~ {signal_df[COL_DATE].max()}, " f"{len(signal_df)}행")
+        logger.debug(f"데이터 로딩 완료: {signal_df[COL_DATE].min()} ~ {signal_df[COL_DATE].max()}, {len(signal_df)}행")
 
         # 3-2. Mode 1: Dynamic (모든 파라미터 IS 최적화)
         logger.debug("-" * 40)

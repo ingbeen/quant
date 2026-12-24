@@ -98,7 +98,9 @@ def execute_orders(
             )
         position = positions[asset_id]
         if position <= 0:
-            raise RuntimeError(f"내부 불변조건 위반: SELL intent 대상의 position <= 0 (asset_id={asset_id}, position={position})")
+            raise RuntimeError(
+                f"내부 불변조건 위반: SELL intent 대상의 position <= 0 (asset_id={asset_id}, position={position})"
+            )
         if asset_id not in open_prices:
             raise RuntimeError(
                 f"내부 불변조건 위반: SELL intent 자산이 open_prices에 없음 "
@@ -133,7 +135,7 @@ def execute_orders(
 
             if e_date is None:
                 raise RuntimeError(
-                    f"내부 불변조건 위반: position > 0인데 entry_date가 None " f"(asset_id={asset_id}, position={position})"
+                    f"내부 불변조건 위반: position > 0인데 entry_date가 None (asset_id={asset_id}, position={position})"
                 )
             trade_record: PortfolioTradeRecord = {
                 COL_ENTRY_DATE: e_date,

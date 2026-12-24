@@ -207,7 +207,9 @@ def resolve_allocation(new_targets: Mapping[str, float], assets: Sequence[str]) 
         raise ValueError(f"배분 규칙이 매매법에 없는 자산의 비중을 냈습니다: {unknown} (매매법 자산: {list(assets)})")
     non_finite = {asset_id: w for asset_id, w in new_targets.items() if not math.isfinite(w)}
     if non_finite:
-        raise ValueError(f"배분 규칙이 숫자가 아닌 비중(NaN · 무한대)을 냈습니다: {non_finite}. 규칙의 계산 입력을 확인하세요")
+        raise ValueError(
+            f"배분 규칙이 숫자가 아닌 비중(NaN · 무한대)을 냈습니다: {non_finite}. 규칙의 계산 입력을 확인하세요"
+        )
     negative = {asset_id: w for asset_id, w in new_targets.items() if w < 0}
     if negative:
         raise ValueError(f"배분 규칙이 음수 비중을 냈습니다: {negative}. 비중은 0 이상이어야 합니다")
@@ -396,7 +398,9 @@ def account_target_weights(result: PortfolioResult) -> dict[str, float]:
             weights[info.key] = info.method_share * info.slot.target_weight
             continue
         if result.state_log_df.empty:
-            raise RuntimeError(f"내부 불변조건 위반: state_log_df 가 비어 비중변동 매매법 자산의 목표 비중을 알 수 없음 (key={info.key})")
+            raise RuntimeError(
+                f"내부 불변조건 위반: state_log_df 가 비어 비중변동 매매법 자산의 목표 비중을 알 수 없음 (key={info.key})"
+            )
         final_target = float(result.state_log_df.iloc[-1][f"{info.key}_target_weight"])
         weights[info.key] = info.method_share * final_target
     return weights

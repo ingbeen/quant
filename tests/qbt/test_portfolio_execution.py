@@ -173,7 +173,7 @@ class TestPartialSellInvariant:
 
         rebalanced_qqq_value = float(equity_df.iloc[first_rebalance_idx]["qqq_value"])
         assert rebalanced_qqq_value > 0, (
-            f"리밸런싱 매도 후 QQQ position이 유지되어야 함 (부분 매도). " f"실제 qqq_value={rebalanced_qqq_value}"
+            f"리밸런싱 매도 후 QQQ position이 유지되어야 함 (부분 매도). 실제 qqq_value={rebalanced_qqq_value}"
         )
 
     def test_signal_sell_is_full_sell(self, tmp_path: Path, create_csv_file) -> None:
@@ -305,7 +305,8 @@ class TestWeightRecoveryAfterRebalancing:
 
         # Then: 체결 완료 후 GLD weight가 회복되어야 함 (과소 → 더 큰 비중)
         assert gld_weight_on_reb > gld_weight_before, (
-            f"리밸런싱 체결 완료 후 GLD weight가 증가해야 함. " f"직전: {gld_weight_before:.4f}, 체결일: {gld_weight_on_reb:.4f}"
+            f"리밸런싱 체결 완료 후 GLD weight가 증가해야 함. "
+            f"직전: {gld_weight_before:.4f}, 체결일: {gld_weight_on_reb:.4f}"
         )
 
 
@@ -401,7 +402,7 @@ class TestRebalancedColumnMeaning:
         # Then: 첫 매수 체결일은 리밸런싱이 아님
         rebalanced_on_entry = equity_df.iloc[first_invested_idx]["rebalanced"]
         assert not rebalanced_on_entry, (
-            f"초기 진입 체결일({equity_df.iloc[first_invested_idx][COL_DATE]})에 " f"rebalanced=True가 기록되면 안 됨"
+            f"초기 진입 체결일({equity_df.iloc[first_invested_idx][COL_DATE]})에 rebalanced=True가 기록되면 안 됨"
         )
 
 
@@ -465,9 +466,9 @@ class TestExecuteOrders:
         assert isinstance(result, ExecutionResult), "execute_orders는 ExecutionResult를 반환해야 함"
         expected_sell_price = 100.0 * (1.0 - SLIPPAGE_RATE)
         expected_cash = 100 * expected_sell_price
-        assert result.updated_cash == pytest.approx(
-            expected_cash, rel=1e-6
-        ), f"EXIT_ALL 후 updated_cash가 sell_proceeds와 일치해야 함 (기대: {expected_cash:.2f}, 실제: {result.updated_cash:.2f})"
+        assert result.updated_cash == pytest.approx(expected_cash, rel=1e-6), (
+            f"EXIT_ALL 후 updated_cash가 sell_proceeds와 일치해야 함 (기대: {expected_cash:.2f}, 실제: {result.updated_cash:.2f})"
+        )
         assert result.updated_positions["qqq"] == 0, "EXIT_ALL 후 position = 0이어야 함"
 
     def test_sell_proceeds_used_for_subsequent_buy(self) -> None:
@@ -565,13 +566,13 @@ class TestExecuteOrders:
         )
 
         # Then: scale 없이 raw_shares 그대로 체결
-        assert (
-            result.updated_positions["qqq"] == expected_raw_shares
-        ), f"충분한 현금: scale 없이 raw_shares({expected_raw_shares})로 체결되어야 함, 실제: {result.updated_positions['qqq']}"
+        assert result.updated_positions["qqq"] == expected_raw_shares, (
+            f"충분한 현금: scale 없이 raw_shares({expected_raw_shares})로 체결되어야 함, 실제: {result.updated_positions['qqq']}"
+        )
         expected_cash = current_cash - expected_raw_shares * buy_price
-        assert result.updated_cash == pytest.approx(
-            expected_cash, rel=1e-6
-        ), f"updated_cash가 cost만큼 감소해야 함 (기대: {expected_cash:.2f}, 실제: {result.updated_cash:.2f})"
+        assert result.updated_cash == pytest.approx(expected_cash, rel=1e-6), (
+            f"updated_cash가 cost만큼 감소해야 함 (기대: {expected_cash:.2f}, 실제: {result.updated_cash:.2f})"
+        )
 
     def test_buy_cash_shortage_proportional_scaling(self) -> None:
         """
@@ -630,12 +631,12 @@ class TestExecuteOrders:
         )
 
         # Then 1: 비례 축소 → raw_shares보다 작음
-        assert (
-            result.updated_positions["qqq"] < raw_shares
-        ), f"현금 부족 시 QQQ shares가 raw_shares({raw_shares})보다 작아야 함, 실제: {result.updated_positions['qqq']}"
-        assert (
-            result.updated_positions["spy"] < raw_shares
-        ), f"현금 부족 시 SPY shares가 raw_shares({raw_shares})보다 작아야 함, 실제: {result.updated_positions['spy']}"
+        assert result.updated_positions["qqq"] < raw_shares, (
+            f"현금 부족 시 QQQ shares가 raw_shares({raw_shares})보다 작아야 함, 실제: {result.updated_positions['qqq']}"
+        )
+        assert result.updated_positions["spy"] < raw_shares, (
+            f"현금 부족 시 SPY shares가 raw_shares({raw_shares})보다 작아야 함, 실제: {result.updated_positions['spy']}"
+        )
 
         # Then 2: 음수 현금 없음
         assert result.updated_cash >= 0.0, f"비례 축소 후 updated_cash >= 0이어야 함, 실제: {result.updated_cash:.2f}"
@@ -687,9 +688,9 @@ class TestExecuteOrders:
 
         # Then
         assert result.updated_positions["qqq"] == 0, "EXIT_ALL 후 position = 0이어야 함"
-        assert result.updated_entry_prices["qqq"] == pytest.approx(
-            0.0, abs=1e-9
-        ), "EXIT_ALL 후 entry_price가 0.0으로 초기화되어야 함"
+        assert result.updated_entry_prices["qqq"] == pytest.approx(0.0, abs=1e-9), (
+            "EXIT_ALL 후 entry_price가 0.0으로 초기화되어야 함"
+        )
         assert result.updated_entry_dates["qqq"] is None, "EXIT_ALL 후 entry_date가 None으로 초기화되어야 함"
 
     def test_reduce_to_target_partial_position(self) -> None:
@@ -734,9 +735,9 @@ class TestExecuteOrders:
 
         # Then: 부분 매도 (전량이 아님)
         expected_remaining = 100 - expected_shares_sold
-        assert (
-            result.updated_positions["qqq"] == expected_remaining
-        ), f"REDUCE_TO_TARGET 후 잔여 수량이 {expected_remaining}이어야 함, 실제: {result.updated_positions['qqq']}"
+        assert result.updated_positions["qqq"] == expected_remaining, (
+            f"REDUCE_TO_TARGET 후 잔여 수량이 {expected_remaining}이어야 함, 실제: {result.updated_positions['qqq']}"
+        )
         assert result.updated_positions["qqq"] > 0, "REDUCE_TO_TARGET은 부분 매도이므로 position이 남아야 함"
 
     def test_enter_to_target_records_entry_info(self) -> None:
@@ -782,15 +783,15 @@ class TestExecuteOrders:
 
         # Then
         assert result.updated_positions["qqq"] > 0, "ENTER_TO_TARGET 후 position > 0이어야 함"
-        assert result.updated_entry_prices["qqq"] == pytest.approx(
-            buy_price, rel=1e-6
-        ), f"entry_price가 buy_price({buy_price:.4f})로 기록되어야 함, 실제: {result.updated_entry_prices['qqq']:.4f}"
-        assert (
-            result.updated_entry_dates["qqq"] == current_date
-        ), f"entry_date가 current_date({current_date})로 기록되어야 함, 실제: {result.updated_entry_dates['qqq']}"
-        assert (
-            result.updated_entry_hold_days["qqq"] == 3
-        ), f"entry_hold_days가 hold_days_used(3)로 기록되어야 함, 실제: {result.updated_entry_hold_days['qqq']}"
+        assert result.updated_entry_prices["qqq"] == pytest.approx(buy_price, rel=1e-6), (
+            f"entry_price가 buy_price({buy_price:.4f})로 기록되어야 함, 실제: {result.updated_entry_prices['qqq']:.4f}"
+        )
+        assert result.updated_entry_dates["qqq"] == current_date, (
+            f"entry_date가 current_date({current_date})로 기록되어야 함, 실제: {result.updated_entry_dates['qqq']}"
+        )
+        assert result.updated_entry_hold_days["qqq"] == 3, (
+            f"entry_hold_days가 hold_days_used(3)로 기록되어야 함, 실제: {result.updated_entry_hold_days['qqq']}"
+        )
 
     def test_increase_to_target_weighted_avg_entry_price(self) -> None:
         """
@@ -841,9 +842,9 @@ class TestExecuteOrders:
         expected_total_shares = prev_position + new_shares
         expected_entry_price = (prev_entry_price * prev_position + buy_price * new_shares) / expected_total_shares
 
-        assert (
-            result.updated_positions["qqq"] == expected_total_shares
-        ), f"INCREASE_TO_TARGET 후 총 수량이 {expected_total_shares}이어야 함, 실제: {result.updated_positions['qqq']}"
+        assert result.updated_positions["qqq"] == expected_total_shares, (
+            f"INCREASE_TO_TARGET 후 총 수량이 {expected_total_shares}이어야 함, 실제: {result.updated_positions['qqq']}"
+        )
         assert result.updated_entry_prices["qqq"] == pytest.approx(expected_entry_price, rel=1e-6), (
             f"INCREASE_TO_TARGET 후 entry_price가 가중평균({expected_entry_price:.4f})이어야 함, "
             f"실제: {result.updated_entry_prices['qqq']:.4f}"

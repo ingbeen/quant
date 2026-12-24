@@ -324,7 +324,9 @@ def _print_table(config: FuturesExperimentConfig, records: list[dict[str, Any]])
                 record["after_tax_wiped_date"] or "",
             ]
         )
-    TableLogger(columns, logger).print_table(rows, title=f"[{config.display_name}] 세전 % · 세후 % · 코어와 섞은 전체 계좌(세전)")
+    TableLogger(columns, logger).print_table(
+        rows, title=f"[{config.display_name}] 세전 % · 세후 % · 코어와 섞은 전체 계좌(세전)"
+    )
 
 
 @cli_exception_handler

@@ -342,7 +342,9 @@ class TestBuildTradeMarkers:
         without_open = build_trade_markers(empty_trades)
 
         # Then
-        assert [(m["time"], m["text"], m["position"]) for m in with_open] == [("2024-05-02", "Buy (보유중)", "belowBar")]
+        assert [(m["time"], m["text"], m["position"]) for m in with_open] == [
+            ("2024-05-02", "Buy (보유중)", "belowBar")
+        ]
         assert without_open == []
 
     def test_every_open_lot_gets_a_marker(self) -> None:

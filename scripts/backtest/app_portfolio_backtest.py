@@ -103,10 +103,12 @@ _SIGNAL_TICKER_ORDER: dict[str, int] = {"QQQ": 0, "SPY": 1}
 
 # --- 구간별 성과 설명 ---
 _CAPTION_CONSISTENCY = (
-    "최저 · 중앙은 시작 달을 한 달씩 옮겨 가며 잰 보유 연 수익입니다. 마이너스 횟수는 전체 경우 중 손실로 끝난 경우의 수이고, " "몫은 가장 좋았던 세 해의 수익률 합 ÷ 모든 해의 수익률 합입니다."
+    "최저 · 중앙은 시작 달을 한 달씩 옮겨 가며 잰 보유 연 수익입니다. 마이너스 횟수는 전체 경우 중 손실로 끝난 경우의 수이고, "
+    "몫은 가장 좋았던 세 해의 수익률 합 ÷ 모든 해의 수익률 합입니다."
 )
 _CAPTION_YEARLY_CONTRIBUTION = (
-    "해마다 막대 하나입니다. 색 칸은 자산별로 그해 번 비율(%p, 직전 연말 계좌 대비)이고 점은 그해 수익률입니다. " "금액이 아니라 비율이라 과거 해도 같은 눈금으로 읽힙니다."
+    "해마다 막대 하나입니다. 색 칸은 자산별로 그해 번 비율(%p, 직전 연말 계좌 대비)이고 점은 그해 수익률입니다. "
+    "금액이 아니라 비율이라 과거 해도 같은 눈금으로 읽힙니다."
 )
 
 
@@ -669,7 +671,7 @@ def _render_comparison_tab(experiments: list[_ExperimentData]) -> None:
                 mode="lines",
                 name=exp.display_name,
                 line={"color": color, "width": 2},
-                hovertemplate=("%{x|%Y-%m-%d}<br>" f"{exp.display_name}: %{{y:,.0f}}원<extra></extra>"),
+                hovertemplate=(f"%{{x|%Y-%m-%d}}<br>{exp.display_name}: %{{y:,.0f}}원<extra></extra>"),
             )
         )
 
@@ -683,7 +685,9 @@ def _render_comparison_tab(experiments: list[_ExperimentData]) -> None:
     )
     fig_equity.update_xaxes(**KOREAN_DATE_AXIS)
     st.plotly_chart(fig_equity, width="stretch")
-    st.caption("실험마다 시작일이 다릅니다(위 표의 시작일). 늦게 시작한 실험의 곡선은 그 시작일의 초기 자본에서 출발합니다.")
+    st.caption(
+        "실험마다 시작일이 다릅니다(위 표의 시작일). 늦게 시작한 실험의 곡선은 그 시작일의 초기 자본에서 출발합니다."
+    )
 
     # ---- 드로우다운 비교 ----
     st.subheader("드로우다운 비교")
@@ -700,7 +704,7 @@ def _render_comparison_tab(experiments: list[_ExperimentData]) -> None:
                 line={"color": color, "width": 1.5},
                 fill="tozeroy",
                 fillcolor=_hex_to_rgba(color, 0.1),
-                hovertemplate=("%{x|%Y-%m-%d}<br>" f"{exp.display_name}: %{{y:.2f}}%<extra></extra>"),
+                hovertemplate=(f"%{{x|%Y-%m-%d}}<br>{exp.display_name}: %{{y:.2f}}%<extra></extra>"),
             )
         )
 

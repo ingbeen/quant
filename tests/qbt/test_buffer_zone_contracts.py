@@ -90,12 +90,12 @@ class TestUpperLowerBandSeparation:
         upper_band, lower_band = compute_bands(ma_value, buy_buffer_pct, sell_buffer_pct)
 
         # Then
-        assert upper_band == pytest.approx(
-            103.0, abs=1e-6
-        ), f"upper_band = MA × (1 + buy_pct). 기대: 103.0, 실제: {upper_band}"
-        assert lower_band == pytest.approx(
-            96.0, abs=1e-6
-        ), f"lower_band = MA × (1 - sell_pct). 기대: 96.0, 실제: {lower_band}"
+        assert upper_band == pytest.approx(103.0, abs=1e-6), (
+            f"upper_band = MA × (1 + buy_pct). 기대: 103.0, 실제: {upper_band}"
+        )
+        assert lower_band == pytest.approx(96.0, abs=1e-6), (
+            f"lower_band = MA × (1 - sell_pct). 기대: 96.0, 실제: {lower_band}"
+        )
 
     def test_lower_band_same_before_and_after_sell(self):
         """

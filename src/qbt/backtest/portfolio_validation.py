@@ -290,7 +290,9 @@ def _check_capped_transfer(
             continue
         amount = moved[method_id]
         if not plan - _EQUITY_EQUATION_TOLERANCE <= amount <= _EQUITY_EQUATION_TOLERANCE:
-            violations.append(f"[규칙7] {execution_date} {method_id}: 내준 이전 {amount:.0f} 이 0 과 계획 {plan:.0f} 사이가 아님")
+            violations.append(
+                f"[규칙7] {execution_date} {method_id}: 내준 이전 {amount:.0f} 이 0 과 계획 {plan:.0f} 사이가 아님"
+            )
         elif amount > plan + _EQUITY_EQUATION_TOLERANCE and not cash[method_id] <= _EQUITY_EQUATION_TOLERANCE:
             violations.append(
                 f"[규칙7] {execution_date} {method_id}: 계획 {plan:.0f} 보다 적게({amount:.0f}) 냈는데 "
@@ -305,7 +307,8 @@ def _check_capped_transfer(
         expected = given * plan / requested if plan > 0 else 0.0
         if not abs(moved[method_id] - expected) <= _EQUITY_EQUATION_TOLERANCE:
             violations.append(
-                f"[규칙7] {execution_date} {method_id}: 받은 이전 {moved[method_id]:.0f} " f"!= 내준 합 × 계획 비율 {expected:.0f}"
+                f"[규칙7] {execution_date} {method_id}: 받은 이전 {moved[method_id]:.0f} "
+                f"!= 내준 합 × 계획 비율 {expected:.0f}"
             )
     return violations
 
@@ -396,7 +399,9 @@ def _check_method_shares_after_transfer(
     for execution_date, day_rows in rows.groupby("Date", sort=False):
         idx = position_of[execution_date]
         if idx == 0:
-            raise RuntimeError(f"내부 불변조건 위반: 매매법 사이 되돌리기 체결일이 첫 거래일이다 (date={execution_date})")
+            raise RuntimeError(
+                f"내부 불변조건 위반: 매매법 사이 되돌리기 체결일이 첫 거래일이다 (date={execution_date})"
+            )
         executed = state_log_df.iloc[idx]
         decision = state_log_df.iloc[idx - 1]
         valued: dict[str, float] = {}

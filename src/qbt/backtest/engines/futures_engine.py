@@ -176,7 +176,9 @@ def load_monthly_rates(path: Path) -> pd.Series:
             값이 비율 범위 밖일 때 — 메우지 않는다
     """
     if not path.exists():
-        raise FileNotFoundError(f"금리 파일을 찾을 수 없습니다: {path} — quant-data 에서 내보내기를 하세요 (docs/COMMANDS.md 워크플로우 1)")
+        raise FileNotFoundError(
+            f"금리 파일을 찾을 수 없습니다: {path} — quant-data 에서 내보내기를 하세요 (docs/COMMANDS.md 워크플로우 1)"
+        )
     df = pd.read_csv(path)
     missing = {_RATE_COL_MONTH, _RATE_COL_VALUE} - set(df.columns)
     if missing:
@@ -188,7 +190,9 @@ def load_monthly_rates(path: Path) -> pd.Series:
         raise ValueError(f"금리 파일 {path} 에 값이 빈 달이 있습니다: {blank[:5]}")
     months = pd.PeriodIndex(df[_RATE_COL_MONTH], freq="M")
     if months.has_duplicates:
-        raise ValueError(f"금리 파일 {path} 에 같은 달이 두 번 있습니다: {sorted({str(m) for m in months[months.duplicated()]})}")
+        raise ValueError(
+            f"금리 파일 {path} 에 같은 달이 두 번 있습니다: {sorted({str(m) for m in months[months.duplicated()]})}"
+        )
     series = pd.Series(df[_RATE_COL_VALUE].to_numpy(dtype=float), index=months).sort_index()
     expected = pd.period_range(series.index[0], series.index[-1], freq="M")
     if len(expected) != len(series):
@@ -220,7 +224,9 @@ def daily_rates(dates: Sequence[date], monthly: pd.Series) -> DailyRates:
         if month > last:
             gap = (month.year - last.year) * 12 + month.month - last.month
             if gap > MAX_RATE_CARRY_MONTHS:
-                raise ValueError(f"거래일 {day} 이 금리 파일 마지막 달 {last} 보다 {gap}달 뒤입니다 — quant-data 를 갱신 · 내보내기 하세요")
+                raise ValueError(
+                    f"거래일 {day} 이 금리 파일 마지막 달 {last} 보다 {gap}달 뒤입니다 — quant-data 를 갱신 · 내보내기 하세요"
+                )
             if str(month) not in carried:
                 carried.append(str(month))
             annual[i] = by_month[str(last)]
@@ -562,7 +568,9 @@ def compare_with_core(path: AccountPath, core_equity: pd.DataFrame) -> CoreCompa
     core_series = core.set_index(COL_DATE)[COL_EQUITY].astype(float)
     core_end, satellite_end = core_series.index[-1], path.dates[-1]
     if core_end != satellite_end:
-        raise ValueError(f"코어 결과의 끝날 {core_end} 가 위성의 끝날 {satellite_end} 와 다릅니다 — 같은 끝날까지 자른 뒤 견줍니다")
+        raise ValueError(
+            f"코어 결과의 끝날 {core_end} 가 위성의 끝날 {satellite_end} 와 다릅니다 — 같은 끝날까지 자른 뒤 견줍니다"
+        )
     satellite_series = pd.Series(path.equity, index=path.dates)
     common = sorted(set(core_series.index) & set(satellite_series.index))
     if len(common) < 2:
@@ -655,7 +663,9 @@ def check_saved_periods(others: Sequence[FuturesExperimentConfig], start: date, 
         if period != (str(start), str(end)):
             mismatched.append(f"{config.experiment_name} {period[0]} ~ {period[1]}")
     if mismatched:
-        raise ValueError(f"이번 기간 {start} ~ {end} 와 다른 저장 결과가 있습니다: {mismatched} — --experiment 없이 전체를 돌리세요")
+        raise ValueError(
+            f"이번 기간 {start} ~ {end} 와 다른 저장 결과가 있습니다: {mismatched} — --experiment 없이 전체를 돌리세요"
+        )
 
 
 def trades_table(paths: Mapping[str, AccountPath]) -> pd.DataFrame:

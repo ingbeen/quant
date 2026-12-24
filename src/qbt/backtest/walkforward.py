@@ -128,7 +128,8 @@ def generate_wfo_windows(
 
     if len(windows) == 0:
         raise ValueError(
-            f"데이터 부족: 워크포워드에 최소 {initial_is_months + oos_months}개월 필요, " f"현재 기간: {data_start} ~ {data_end}"
+            f"데이터 부족: 워크포워드에 최소 {initial_is_months + oos_months}개월 필요, "
+            f"현재 기간: {data_start} ~ {data_end}"
         )
 
     return windows
@@ -163,7 +164,7 @@ def select_best_calmar_params(
     """
     candidates = grid_df[grid_df[COL_TOTAL_TRADES] >= min_trades]
     if candidates.empty:
-        raise ValueError(f"min_trades={min_trades} 충족 파라미터 없음 " f"(전체 {len(grid_df)}개 중 0개 통과)")
+        raise ValueError(f"min_trades={min_trades} 충족 파라미터 없음 (전체 {len(grid_df)}개 중 0개 통과)")
 
     best = candidates.iloc[int(candidates[COL_CALMAR].to_numpy().argmax())]
     return {
@@ -246,7 +247,7 @@ def run_walkforward(
 
     for idx, (window_is_start, is_end, oos_start, oos_end) in enumerate(windows):
         is_start = max(window_is_start, eval_start)
-        logger.debug(f"WFO [{idx + 1}/{len(windows)}] " f"IS={is_start}~{is_end}, OOS={oos_start}~{oos_end}")
+        logger.debug(f"WFO [{idx + 1}/{len(windows)}] IS={is_start}~{is_end}, OOS={oos_start}~{oos_end}")
 
         # 3. IS 데이터 슬라이스 (전체 히스토리 MA 포함)
         # 방어적 설계: trade_df에 독립 날짜 마스크 적용 (인덱스 정합성 가정 제거)

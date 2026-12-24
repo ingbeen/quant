@@ -63,7 +63,7 @@ def _validate_slots(asset_slots: tuple[AssetSlotConfig, ...]) -> None:
     total_weight = sum(slot.target_weight for slot in asset_slots)
     if total_weight > 1.0 + EPSILON:
         raise ValueError(
-            f"target_weight 합이 1.0을 초과합니다: {total_weight:.4f} " f"(자산: {[s.asset_id for s in asset_slots]})"
+            f"target_weight 합이 1.0을 초과합니다: {total_weight:.4f} (자산: {[s.asset_id for s in asset_slots]})"
         )
 
     for slot in asset_slots:
@@ -98,7 +98,9 @@ def _validate_allocator_method(method: AllocatorMethodConfig) -> None:
         )
     asset_ids = [asset.asset_id for asset in method.assets]
     if not asset_ids:
-        raise ValueError(f"매매할 자산이 없습니다: method_id={method.method_id}. assets 에 AllocationAssetConfig 를 1개 이상 넣으세요")
+        raise ValueError(
+            f"매매할 자산이 없습니다: method_id={method.method_id}. assets 에 AllocationAssetConfig 를 1개 이상 넣으세요"
+        )
     duplicates = _find_duplicates(asset_ids)
     if duplicates:
         raise ValueError(f"asset_id 중복이 있습니다: {duplicates} (method_id={method.method_id})")
@@ -152,7 +154,8 @@ def validate_portfolio_config(config: PortfolioConfig) -> None:
     total_share = sum(method.target_weight for method in methods)
     if not abs(total_share - 1.0) <= EPSILON:
         raise ValueError(
-            f"매매법 몫(target_weight)의 합이 1.0 이어야 합니다: {total_share:.6f} " f"(매매법: {[m.method_id for m in methods]})"
+            f"매매법 몫(target_weight)의 합이 1.0 이어야 합니다: {total_share:.6f} "
+            f"(매매법: {[m.method_id for m in methods]})"
         )
 
     # 3. method_id 중복 없음

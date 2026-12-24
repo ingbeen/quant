@@ -129,7 +129,9 @@ class TestCashNonNegative:
 
         # When & Then
         negative_cash = equity_df[equity_df["cash"] < 0]
-        assert negative_cash.empty, f"현금이 음수인 거래일이 {len(negative_cash)}건 존재: " f"{negative_cash['Date'].tolist()}"
+        assert negative_cash.empty, (
+            f"현금이 음수인 거래일이 {len(negative_cash)}건 존재: {negative_cash['Date'].tolist()}"
+        )
 
 
 class TestEquityEquation:
@@ -204,7 +206,7 @@ class TestSignalExecutionOneDayLag:
                     next_executed = str(state_log_df.iloc[i + 1][executed_col])
                     if pending != next_executed:
                         d = state_log_df.iloc[i]["Date"]
-                        mismatches.append(f"{aid}: {d} pending={pending} -> " f"다음날 executed={next_executed}")
+                        mismatches.append(f"{aid}: {d} pending={pending} -> 다음날 executed={next_executed}")
 
         assert len(mismatches) == 0, f"시그널-체결 1일 lag 불일치 {len(mismatches)}건:\n" + "\n".join(mismatches[:10])
 

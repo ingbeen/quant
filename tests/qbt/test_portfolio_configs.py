@@ -65,9 +65,9 @@ class TestPortfolioConfigsList:
                 if not isinstance(method, SlotMethodConfig):
                     continue
                 total = sum(slot.target_weight for slot in method.asset_slots)
-                assert (
-                    total <= 1.0 + 1e-9
-                ), f"{config.experiment_name}.{method.method_id}: target_weight 합이 1.0을 초과했습니다 ({total:.6f})"
+                assert total <= 1.0 + 1e-9, (
+                    f"{config.experiment_name}.{method.method_id}: target_weight 합이 1.0을 초과했습니다 ({total:.6f})"
+                )
 
     def test_all_portfolio_configs_no_duplicate_asset_ids(self) -> None:
         """
@@ -83,9 +83,9 @@ class TestPortfolioConfigsList:
                     asset_ids = [slot.asset_id for slot in method.asset_slots]
                 else:
                     asset_ids = [asset.asset_id for asset in method.assets]
-                assert len(set(asset_ids)) == len(
-                    asset_ids
-                ), f"{config.experiment_name}: asset_id 중복이 있습니다: {asset_ids}"
+                assert len(set(asset_ids)) == len(asset_ids), (
+                    f"{config.experiment_name}: asset_id 중복이 있습니다: {asset_ids}"
+                )
 
     def test_all_experiment_names_unique(self) -> None:
         """

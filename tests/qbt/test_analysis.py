@@ -188,14 +188,16 @@ class TestCalculateSummary:
         assert summary["final_capital"] == pytest.approx(15000.0, abs=EPSILON), "최종 자본은 equity curve의 마지막 값"
 
         # 총 수익률: (15000 - 10000) / 10000 * 100 = 50%
-        assert summary["total_return_pct"] == pytest.approx(50.0, abs=0.1), "총 수익률 = (15000-10000)/10000 * 100 = 50%"
+        assert summary["total_return_pct"] == pytest.approx(50.0, abs=0.1), (
+            "총 수익률 = (15000-10000)/10000 * 100 = 50%"
+        )
 
         # CAGR 계산: (15000/10000)^(1/2) - 1 ≈ 0.2247 = 22.47%
         # 2년 = 730일 (대략)
         expected_cagr = ((15000.0 / 10000.0) ** (365.0 / 730.0) - 1) * 100
-        assert summary["cagr"] == pytest.approx(
-            expected_cagr, abs=1.0
-        ), f"CAGR 계산 오차가 큽니다. 기대: {expected_cagr:.2f}, 실제: {summary['cagr']:.2f}"
+        assert summary["cagr"] == pytest.approx(expected_cagr, abs=1.0), (
+            f"CAGR 계산 오차가 큽니다. 기대: {expected_cagr:.2f}, 실제: {summary['cagr']:.2f}"
+        )
 
         # MDD: 12000 → 11000 = -8.33%
         expected_mdd = (11000.0 / 12000.0 - 1) * 100  # ≈ -8.33%
@@ -385,9 +387,9 @@ class TestCalculateSummary:
         # Then
         assert "calmar" in summary, "summary에 calmar 키가 있어야 합니다"
         expected_calmar = summary["cagr"] / abs(summary["mdd"])
-        assert summary["calmar"] == pytest.approx(
-            expected_calmar, abs=0.01
-        ), f"Calmar = CAGR / |MDD| = {summary['cagr']:.2f} / {abs(summary['mdd']):.2f}"
+        assert summary["calmar"] == pytest.approx(expected_calmar, abs=0.01), (
+            f"Calmar = CAGR / |MDD| = {summary['cagr']:.2f} / {abs(summary['mdd']):.2f}"
+        )
 
     def test_calmar_mdd_zero(self):
         """
@@ -875,7 +877,9 @@ class TestAnalysisModuleInvariants:
         assert "analysis" not in csv_export.__dict__, "csv_export가 analysis 모듈을 import해서는 안 됨"
         # analysis의 핵심 함수 이름들이 csv_export 네임스페이스에 노출되어 있지 않은지 확인
         for forbidden in ("calculate_summary", "add_single_moving_average"):
-            assert forbidden not in csv_export.__dict__, f"csv_export가 analysis의 {forbidden}를 import해서는 안 됨 (단방향 의존 위반)"
+            assert forbidden not in csv_export.__dict__, (
+                f"csv_export가 analysis의 {forbidden}를 import해서는 안 됨 (단방향 의존 위반)"
+            )
 
     def test_calculate_summary_zero_years_raises(self):
         """

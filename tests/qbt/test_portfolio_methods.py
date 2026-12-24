@@ -996,7 +996,9 @@ class TestLedgerValidationRules:
         result = run_portfolio_backtest(config)
 
         violations = validate_portfolio_result(result)
-        assert any(v.startswith("[규칙7] 2024-02-01") and "판정을 넘은 판단일이 아님" in v for v in violations), violations
+        assert any(v.startswith("[규칙7] 2024-02-01") and "판정을 넘은 판단일이 아님" in v for v in violations), (
+            violations
+        )
 
     def test_rule7_detects_share_column_mismatch(self, tmp_path: Path, create_csv_file) -> None:
         """판단일이 아닌 날(2024-01-10) 장부 몫 한 칸을 0.6 으로 바꾸면 「장부 몫 × 매매법 자본 합 != 매매법 자본」 [규칙7] 위반."""
@@ -1193,7 +1195,9 @@ class TestAllocatorSeesHistory:
 
         first_index, row_date, data_first_date = allocator.calls[0]
         assert first_index == expected_first_index
-        assert row_date == expected_first_date == result.equity_df[COL_DATE].iloc[0], "배분 규칙 시세의 i 행은 오늘이어야 한다 (행 정렬)"
+        assert row_date == expected_first_date == result.equity_df[COL_DATE].iloc[0], (
+            "배분 규칙 시세의 i 행은 오늘이어야 한다 (행 정렬)"
+        )
         assert data_first_date == date(2024, 1, 2), "과거 행이 잘리지 않아야 한다"
 
 

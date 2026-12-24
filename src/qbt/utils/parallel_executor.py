@@ -134,7 +134,9 @@ def execute_parallel_with_kwargs(
     if max_workers is None:
         max_workers = max(1, (os.cpu_count() or 1) - 1)
 
-    logger.debug(f"병렬 실행 시작 - 작업 수: {len(inputs)}, 워커 수: {max_workers}, " f"함수: {func.__module__}.{func.__name__}")
+    logger.debug(
+        f"병렬 실행 시작 - 작업 수: {len(inputs)}, 워커 수: {max_workers}, 함수: {func.__module__}.{func.__name__}"
+    )
 
     # 3. 병렬 실행
     # (입력 인덱스, 결과) 쌍을 저장하여 나중에 순서를 복원

@@ -67,7 +67,7 @@ def get_current_value(param_name: str) -> int | float:
         ValueError: 알 수 없는 파라미터명
     """
     if param_name not in _CURRENT_VALUES:
-        raise ValueError(f"알 수 없는 파라미터: '{param_name}'. " f"사용 가능: {list(_CURRENT_VALUES.keys())}")
+        raise ValueError(f"알 수 없는 파라미터: '{param_name}'. 사용 가능: {list(_CURRENT_VALUES.keys())}")
     return _CURRENT_VALUES[param_name]
 
 

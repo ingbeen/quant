@@ -337,7 +337,8 @@ def run_backtest(
                         )
                 else:
                     logger.debug(
-                        f"매수 불가 (자본 부족): 날짜={current_date}, " f"필요가격={buy_price:.2f}, 현재자본={capital:.2f}, 가능수량=0"
+                        f"매수 불가 (자본 부족): 날짜={current_date}, "
+                        f"필요가격={buy_price:.2f}, 현재자본={capital:.2f}, 가능수량=0"
                     )
 
             elif pending_order.order_type == "sell" and position > 0:
@@ -364,7 +365,7 @@ def run_backtest(
             trades.append(trade_record)
             position = 0
             if log_trades:
-                logger.debug(f"매도 체결: {current_date}, 손익률={pnl_pct*100:.2f}%")
+                logger.debug(f"매도 체결: {current_date}, 손익률={pnl_pct * 100:.2f}%")
 
         # 4-2. 에쿼티 기록 (trade_df의 종가로 평가)
         equity_record = record_equity(

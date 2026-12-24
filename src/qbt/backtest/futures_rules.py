@@ -90,7 +90,9 @@ def trend_positions(
     if entry_window < 1 or exit_window < 1:
         raise ValueError(f"돌파 기간은 1 이상이어야 합니다: 진입 {entry_window} · 청산 {exit_window}")
     if start_index < max(entry_window, exit_window):
-        raise ValueError(f"시작 행 {start_index} 에서 돌파 기간(진입 {entry_window} · 청산 {exit_window})이 채워지지 않습니다")
+        raise ValueError(
+            f"시작 행 {start_index} 에서 돌파 기간(진입 {entry_window} · 청산 {exit_window})이 채워지지 않습니다"
+        )
     high_entry, low_entry = prior_high(closes, entry_window), prior_low(closes, entry_window)
     high_exit, low_exit = prior_high(closes, exit_window), prior_low(closes, exit_window)
     positions = np.zeros(len(closes), dtype=int)
@@ -124,7 +126,9 @@ def _raw_weights(
     bad = held & ~(np.isfinite(vols[:, i]) & (vols[:, i] > 0))
     if bad.any():
         names = [asset_ids[int(k)] for k in np.flatnonzero(bad)]
-        raise ValueError(f"{dates[i]} 에 보유할 자산 {names} 의 흔들림이 0 이거나 없습니다 — 시세가 멈춰 있는지 확인하세요")
+        raise ValueError(
+            f"{dates[i]} 에 보유할 자산 {names} 의 흔들림이 0 이거나 없습니다 — 시세가 멈춰 있는지 확인하세요"
+        )
     raw = np.zeros(len(asset_ids))
     raw[held] = positions[held, i] * budget / vols[held, i]
     return raw

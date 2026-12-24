@@ -180,9 +180,13 @@ def print_stats(label: str, df: pd.DataFrame) -> None:
     early = df.loc[df["며칠째"] <= 365, "수익률%"].dropna().astype(float)
     late = df.loc[df["며칠째"] > 365, "수익률%"].dropna().astype(float)
     if not early.empty:
-        print(f"  트레이드 시작 1년 이내 기회: {len(early)}회, 평균 {early.mean():+.1f}%, 승률 {(early > 0).mean() * 100:.0f}%")
+        print(
+            f"  트레이드 시작 1년 이내 기회: {len(early)}회, 평균 {early.mean():+.1f}%, 승률 {(early > 0).mean() * 100:.0f}%"
+        )
     if not late.empty:
-        print(f"  트레이드 시작 1년 이후 기회: {len(late)}회, 평균 {late.mean():+.1f}%, 승률 {(late > 0).mean() * 100:.0f}%")
+        print(
+            f"  트레이드 시작 1년 이후 기회: {len(late)}회, 평균 {late.mean():+.1f}%, 승률 {(late > 0).mean() * 100:.0f}%"
+        )
 
 
 def print_summary(df: pd.DataFrame, segs: list[TradeSeg]) -> None:
@@ -283,7 +287,9 @@ def print_policy_comparison(segs: list[TradeSeg]) -> None:
         rows.append(summarize_policy(f"P4 부분비중 w={w:.2f}", [apply_policy(s, 1, w) for s in segs]))
     for w in PARTIAL_WEIGHTS:
         rows.append(
-            summarize_policy(f"P5 조합 w={w:.2f}×N={SPLIT_TRANCHES}", [apply_policy(s, SPLIT_TRANCHES, w) for s in segs])
+            summarize_policy(
+                f"P5 조합 w={w:.2f}×N={SPLIT_TRANCHES}", [apply_policy(s, SPLIT_TRANCHES, w) for s in segs]
+            )
         )
 
     print("\n" + "=" * 90)
@@ -310,7 +316,9 @@ def print_policy_comparison(segs: list[TradeSeg]) -> None:
     print(detail_df.to_string(index=False))
     gain = detail_df["분할이득%p"].astype(float)
     print(f"\n  분할이득 합계 {gain.sum():+.2f}%p / 평균 {gain.mean():+.2f}%p / 중앙값 {gain.median():+.2f}%p")
-    print(f"  분할이 유리했던 트레이드 {int((gain > 0).sum())}건 / 불리 {int((gain < 0).sum())}건 / 동일 {int((gain == 0).sum())}건")
+    print(
+        f"  분할이 유리했던 트레이드 {int((gain > 0).sum())}건 / 불리 {int((gain < 0).sum())}건 / 동일 {int((gain == 0).sum())}건"
+    )
 
     # 검증: P1은 기회별 성과표(build_table)의 순번 1 행과 일치해야 한다. 계산 경로가 다르므로 교차 검증이 된다.
     table, _ = build_table(segs)
@@ -356,7 +364,9 @@ def print_current_status(asset: str) -> None:
     trigger_px = float(cur[MA_COL]) * (1 + DIP)
     gap = (trigger_px / float(cur[COL_CLOSE]) - 1) * 100
     print(f"  현재 프리미엄 {prem[-1]:+.2%} / 준비 상태({STRETCH:.0%} 재확대 후 대기): {'예' if armed else '아니오'}")
-    print(f"  다음 기회 발동 조건: 종가 <= SMA{FIXED_4P_MA_WINDOW}×{1 + DIP:.2f} = {trigger_px:.2f} (현재가 대비 {gap:+.1f}%)")
+    print(
+        f"  다음 기회 발동 조건: 종가 <= SMA{FIXED_4P_MA_WINDOW}×{1 + DIP:.2f} = {trigger_px:.2f} (현재가 대비 {gap:+.1f}%)"
+    )
     if opps:
         days_since = (dates[-1] - dates[opps[-1]]) / np.timedelta64(1, "D")
         print(f"  직전 기회로부터 {days_since:.0f}일 경과 (휩소 기준 {COOLDOWN_DAYS}일)")

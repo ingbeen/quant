@@ -132,7 +132,9 @@ def calculate_summary(
         raise ValueError(f"initial_capital은 양수여야 합니다: {initial_capital}")
 
     if equity_df.empty:
-        raise RuntimeError("내부 불변조건 위반: equity_df 가 비었다 (호출자는 백테스트를 돈 2행 이상의 에쿼티를 넘긴다)")
+        raise RuntimeError(
+            "내부 불변조건 위반: equity_df 가 비었다 (호출자는 백테스트를 돈 2행 이상의 에쿼티를 넘긴다)"
+        )
 
     final_capital: float = float(equity_df.iloc[-1][COL_EQUITY])
     total_return: float = final_capital - initial_capital
@@ -147,7 +149,9 @@ def calculate_summary(
     if years > 0 and final_capital > 0:
         cagr: float = ((final_capital / initial_capital) ** (1 / years) - 1) * 100
     elif years > 0 and final_capital <= 0:
-        raise RuntimeError(f"내부 불변조건 위반: final_capital <= 0 (비레버리지 백테스트에서 전액 손실 불가, final_capital={final_capital})")
+        raise RuntimeError(
+            f"내부 불변조건 위반: final_capital <= 0 (비레버리지 백테스트에서 전액 손실 불가, final_capital={final_capital})"
+        )
     else:
         # years <= 0: 정상 백테스트는 MIN_VALID_ROWS=2와 서로 다른 시작/종료 날짜를 보장하므로 도달 불가
         raise RuntimeError(

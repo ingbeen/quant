@@ -162,7 +162,9 @@ def _discover_strategies() -> list[StrategyData]:
         # display_name 필수 검증
         display_name = summary_data.get("display_name", "")
         if not display_name:
-            raise ValueError(f"summary.json에 display_name이 없습니다: {summary_path}. " "run_single_backtest.py를 재실행하세요.")
+            raise ValueError(
+                f"summary.json에 display_name이 없습니다: {summary_path}. run_single_backtest.py를 재실행하세요."
+            )
 
         strategies.append(
             StrategyData(
@@ -355,7 +357,8 @@ def main() -> None:
 
     if not strategies:
         st.warning(
-            "결과 파일이 없습니다. 먼저 백테스트를 실행해주세요:\n\n" "```\nuv run python scripts/backtest/run_single_backtest.py\n```"
+            "결과 파일이 없습니다. 먼저 백테스트를 실행해주세요:\n\n"
+            "```\nuv run python scripts/backtest/run_single_backtest.py\n```"
         )
         st.stop()
 

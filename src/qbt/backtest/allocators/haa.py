@@ -78,7 +78,9 @@ class HaaAllocator:
             canary_dates = data[HAA_CANARY_SERIES_ID][COL_DATE].tolist()
             for key in HAA_ASSET_IDS:
                 if data[key][COL_DATE].tolist() != canary_dates:
-                    raise ValueError(f"{key} 와 {HAA_CANARY_SERIES_ID} 시세의 거래일이 다릅니다 — 모든 시세를 같은 거래일로 맞춰 넘기세요")
+                    raise ValueError(
+                        f"{key} 와 {HAA_CANARY_SERIES_ID} 시세의 거래일이 다릅니다 — 모든 시세를 같은 거래일로 맞춰 넘기세요"
+                    )
             self._months = [(d.year, d.month) for d in canary_dates]
             self._month_end_rows = [
                 row for row in range(len(self._months) - 1) if self._months[row] != self._months[row + 1]

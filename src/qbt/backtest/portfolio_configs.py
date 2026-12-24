@@ -264,4 +264,4 @@ def get_portfolio_config(experiment_name: str) -> PortfolioConfig:
             return config
 
     available = [c.experiment_name for c in PORTFOLIO_CONFIGS]
-    raise ValueError(f"실험명을 찾을 수 없습니다: {experiment_name!r} " f"(사용 가능: {available})")
+    raise ValueError(f"실험명을 찾을 수 없습니다: {experiment_name!r} (사용 가능: {available})")
