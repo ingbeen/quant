@@ -7,6 +7,7 @@
 - 결과 데이터 컬럼 및 표시
 """
 
+from datetime import date
 from typing import Any, Final
 
 # ============================================================
@@ -38,6 +39,17 @@ FUTURES_VOL_WINDOW: Final = 60
 FUTURES_MAX_ASSET_WEIGHT: Final = 4.0
 CORE_BLEND_SATELLITE_WEIGHTS: Final = (0.1, 0.2)  # 비율 (0.1 = 10%)
 FUTURES_LOSS_WINDOWS: Final = (1, 2, 3)
+
+# --- 무기한 선물 계좌 (도메인 규칙 10) ---
+PERPETUAL_COST_RATE: Final = 0.001  # 비율 (0.001 = 0.1%)
+PERPETUAL_MAINTENANCE_RATE: Final = 0.005  # 비율 (0.005 = 0.5%)
+PERPETUAL_ASSUMED_FUNDING_RATE: Final = 0.11  # 비율 (0.11 = 연 11%)
+PERPETUAL_ACTUAL_FUNDING_START: Final = date(2019, 9, 11)
+PERPETUAL_SPLIT_DATE: Final = date(2025, 12, 31)
+PERPETUAL_SPOT_HOLD: Final = "spot_hold"
+PERPETUAL_LONG_ONLY: Final = "long_only"
+PERPETUAL_SHORT_ONLY: Final = "short_only"
+PERPETUAL_LONG_SHORT: Final = "long_short"
 
 # ============================================================
 # 전략 파라미터

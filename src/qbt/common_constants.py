@@ -24,10 +24,12 @@ STORAGE_DIR: Final = Path("storage")
 STOCK_DIR: Final = STORAGE_DIR / "stock"
 # 선물 대리 백테스트가 읽는 시세 · 금리 사본 — quant-data 의 다른 판에서 받아 STOCK_DIR 와 기준일이 다를 수 있다
 FUTURES_DIR: Final = STORAGE_DIR / "futures"
+CRYPTO_DIR: Final = STORAGE_DIR / "crypto"
 RESULTS_DIR: Final = STORAGE_DIR / "results"  # 분석 결과 저장 디렉토리
 BACKTEST_RESULTS_DIR: Final = RESULTS_DIR / "backtest"  # 백테스트 결과 저장 디렉토리
 PORTFOLIO_RESULTS_DIR: Final = RESULTS_DIR / "portfolio"  # 포트폴리오 실험 결과
 FUTURES_RESULTS_DIR: Final = RESULTS_DIR / "futures"  # 선물 대리 실험 결과
+PERPETUAL_RESULTS_DIR: Final = RESULTS_DIR / "perpetual"
 
 # --- 데이터 파일 경로 ---
 # 이름은 `{티커}_{가격 기준}.csv` — 합성(synthetic)은 상장 전 구간을 대용 · 시뮬레이션으로 채우고 상장 후는 실물 수정주가다
@@ -52,6 +54,9 @@ UPRO_SYNTHETIC_DATA_PATH: Final = STOCK_DIR / "UPRO_synthetic.csv"
 
 # 미국 기준금리(연방기금금리 월평균, 비율) — 선물 대리의 보유 비용 · 증거금 이자
 FED_FUNDS_RATE_DATA_PATH: Final = FUTURES_DIR / "federal_funds_rate_monthly.csv"
+
+BTCUSD_DATA_PATH: Final = CRYPTO_DIR / "BTCUSD_raw.csv"
+BTCUSDT_FUNDING_DATA_PATH: Final = CRYPTO_DIR / "BTCUSDT_funding.csv"
 
 # ============================================================
 # 데이터 상수

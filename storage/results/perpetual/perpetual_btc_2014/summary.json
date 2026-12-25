@@ -1,0 +1,789 @@
+{
+  "experiment_name": "perpetual_btc_2014",
+  "display_name": "비트코인 롱숏 2014년부터 (2019-09-10 까지 펀딩비 가정)",
+  "tax": "세전",
+  "start_date": "2013-12-31",
+  "end_date": "2026-12-22",
+  "params": {
+    "initial_capital": 10000000.0,
+    "ma_windows": [
+      20,
+      50,
+      100,
+      200
+    ],
+    "leverage": 1,
+    "cost_rate": 0.001,
+    "maintenance_rate": 0.005,
+    "assumed_long_funding_rate_per_year": 0.11,
+    "assumed_short_funding_rate_per_year": 0.0,
+    "actual_funding_start": "2019-09-11",
+    "price_path": "storage/crypto/BTCUSD_raw.csv",
+    "funding_path": "storage/crypto/BTCUSDT_funding.csv",
+    "cash_rate_path": "storage/futures/federal_funds_rate_monthly.csv",
+    "rate_carried_months": [
+      "2026-12"
+    ],
+    "core_equity_path": "storage/results/portfolio/portfolio_q2_2xs_h20/equity.csv"
+  },
+  "core_alone": {
+    "cagr": 13.78,
+    "mdd": -25.29
+  },
+  "accounts": {
+    "spot_hold": {
+      "display_name": "현물 보유",
+      "full": {
+        "cagr": 38.04,
+        "mdd": -83.43
+      },
+      "through_split": {
+        "cagr": 48.98,
+        "mdd": -83.43
+      },
+      "after_split": {
+        "return_pct": -45.18,
+        "mdd": -55.62
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": -56.25
+        },
+        {
+          "year": 2015,
+          "return_pct": 34.31
+        },
+        {
+          "year": 2016,
+          "return_pct": 124.47
+        },
+        {
+          "year": 2017,
+          "return_pct": 1337.42
+        },
+        {
+          "year": 2018,
+          "return_pct": -73.4
+        },
+        {
+          "year": 2019,
+          "return_pct": 94.11
+        },
+        {
+          "year": 2020,
+          "return_pct": 304.49
+        },
+        {
+          "year": 2021,
+          "return_pct": 59.4
+        },
+        {
+          "year": 2022,
+          "return_pct": -64.24
+        },
+        {
+          "year": 2023,
+          "return_pct": 155.68
+        },
+        {
+          "year": 2024,
+          "return_pct": 120.98
+        },
+        {
+          "year": 2025,
+          "return_pct": -6.3
+        },
+        {
+          "year": 2026,
+          "return_pct": -45.18
+        }
+      ],
+      "mean_year_pct": 152.73,
+      "mean_year_without_best_pct": 49.85,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": 0.3051,
+        "blends": {
+          "10pct": {
+            "cagr": 18.55,
+            "mdd": -29.92
+          },
+          "20pct": {
+            "cagr": 22.95,
+            "mdd": -36.84
+          }
+        }
+      },
+      "matched_drawdown": {
+        "drawdown": -56.25,
+        "cagr": 25.44,
+        "long_short_cagr": 45.73,
+        "cash_in": "현물 보유",
+        "cash_ratio": 0.5068
+      }
+    },
+    "long_only": {
+      "display_name": "롱만",
+      "full": {
+        "cagr": 42.68,
+        "mdd": -61.43
+      },
+      "through_split": {
+        "cagr": 46.19,
+        "mdd": -61.43
+      },
+      "after_split": {
+        "return_pct": 5.64,
+        "mdd": -12.7
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": -14.5
+        },
+        {
+          "year": 2015,
+          "return_pct": 35.85
+        },
+        {
+          "year": 2016,
+          "return_pct": 80.35
+        },
+        {
+          "year": 2017,
+          "return_pct": 822.16
+        },
+        {
+          "year": 2018,
+          "return_pct": -42.59
+        },
+        {
+          "year": 2019,
+          "return_pct": 76.67
+        },
+        {
+          "year": 2020,
+          "return_pct": 167.59
+        },
+        {
+          "year": 2021,
+          "return_pct": 6.3
+        },
+        {
+          "year": 2022,
+          "return_pct": -32.03
+        },
+        {
+          "year": 2023,
+          "return_pct": 78.43
+        },
+        {
+          "year": 2024,
+          "return_pct": 54.89
+        },
+        {
+          "year": 2025,
+          "return_pct": -9.01
+        },
+        {
+          "year": 2026,
+          "return_pct": 5.64
+        }
+      ],
+      "mean_year_pct": 94.6,
+      "mean_year_without_best_pct": 31.35,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": 0.2485,
+        "blends": {
+          "10pct": {
+            "cagr": 17.78,
+            "mdd": -25.45
+          },
+          "20pct": {
+            "cagr": 21.55,
+            "mdd": -28.13
+          }
+        }
+      },
+      "matched_drawdown": {
+        "drawdown": -56.25,
+        "cagr": 38.04,
+        "long_short_cagr": 45.73,
+        "cash_in": "롱만",
+        "cash_ratio": 0.1405
+      }
+    },
+    "short_only": {
+      "display_name": "숏만",
+      "full": {
+        "cagr": -0.62,
+        "mdd": -74.22
+      },
+      "through_split": {
+        "cagr": -4.41,
+        "mdd": -74.22
+      },
+      "after_split": {
+        "return_pct": 58.37,
+        "mdd": -12.23
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": 47.38
+        },
+        {
+          "year": 2015,
+          "return_pct": -6.35
+        },
+        {
+          "year": 2016,
+          "return_pct": -15.82
+        },
+        {
+          "year": 2017,
+          "return_pct": -36.32
+        },
+        {
+          "year": 2018,
+          "return_pct": 58.68
+        },
+        {
+          "year": 2019,
+          "return_pct": -3.8
+        },
+        {
+          "year": 2020,
+          "return_pct": -24.26
+        },
+        {
+          "year": 2021,
+          "return_pct": -17.9
+        },
+        {
+          "year": 2022,
+          "return_pct": 43.13
+        },
+        {
+          "year": 2023,
+          "return_pct": -22.57
+        },
+        {
+          "year": 2024,
+          "return_pct": -22.68
+        },
+        {
+          "year": 2025,
+          "return_pct": -3.25
+        },
+        {
+          "year": 2026,
+          "return_pct": 58.37
+        }
+      ],
+      "mean_year_pct": 4.2,
+      "mean_year_without_best_pct": -0.31,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": -0.2145,
+        "blends": {
+          "10pct": {
+            "cagr": 12.72,
+            "mdd": -20.71
+          },
+          "20pct": {
+            "cagr": 11.53,
+            "mdd": -16.97
+          }
+        }
+      },
+      "matched_drawdown": {
+        "drawdown": -56.25,
+        "cagr": 0.85,
+        "long_short_cagr": 45.73,
+        "cash_in": "숏만",
+        "cash_ratio": 0.2985
+      }
+    },
+    "long_short": {
+      "display_name": "롱숏",
+      "full": {
+        "cagr": 45.73,
+        "mdd": -56.25
+      },
+      "through_split": {
+        "cagr": 43.88,
+        "mdd": -56.25
+      },
+      "after_split": {
+        "return_pct": 68.23,
+        "mdd": -12.25
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": 32.15
+        },
+        {
+          "year": 2015,
+          "return_pct": 29.88
+        },
+        {
+          "year": 2016,
+          "return_pct": 54.08
+        },
+        {
+          "year": 2017,
+          "return_pct": 513.87
+        },
+        {
+          "year": 2018,
+          "return_pct": -4.11
+        },
+        {
+          "year": 2019,
+          "return_pct": 72.61
+        },
+        {
+          "year": 2020,
+          "return_pct": 107.57
+        },
+        {
+          "year": 2021,
+          "return_pct": -5.97
+        },
+        {
+          "year": 2022,
+          "return_pct": -1.69
+        },
+        {
+          "year": 2023,
+          "return_pct": 39.59
+        },
+        {
+          "year": 2024,
+          "return_pct": 22.23
+        },
+        {
+          "year": 2025,
+          "return_pct": -10.52
+        },
+        {
+          "year": 2026,
+          "return_pct": 68.23
+        }
+      ],
+      "mean_year_pct": 70.61,
+      "mean_year_without_best_pct": 31.08,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": 0.1461,
+        "blends": {
+          "10pct": {
+            "cagr": 18.05,
+            "mdd": -22.01
+          },
+          "20pct": {
+            "cagr": 22.09,
+            "mdd": -21.05
+          }
+        }
+      },
+      "matched_drawdown": null
+    },
+    "long_short_20": {
+      "display_name": "롱숏 20일",
+      "full": {
+        "cagr": 28.32,
+        "mdd": -85.1
+      },
+      "through_split": {
+        "cagr": 25.02,
+        "mdd": -85.1
+      },
+      "after_split": {
+        "return_pct": 74.29,
+        "mdd": -19.07
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": 83.94
+        },
+        {
+          "year": 2015,
+          "return_pct": 14.91
+        },
+        {
+          "year": 2016,
+          "return_pct": 61.84
+        },
+        {
+          "year": 2017,
+          "return_pct": 313.85
+        },
+        {
+          "year": 2018,
+          "return_pct": 41.38
+        },
+        {
+          "year": 2019,
+          "return_pct": 43.3
+        },
+        {
+          "year": 2020,
+          "return_pct": 66.69
+        },
+        {
+          "year": 2021,
+          "return_pct": -35.02
+        },
+        {
+          "year": 2022,
+          "return_pct": -28.63
+        },
+        {
+          "year": 2023,
+          "return_pct": -13.63
+        },
+        {
+          "year": 2024,
+          "return_pct": 3.22
+        },
+        {
+          "year": 2025,
+          "return_pct": -26.22
+        },
+        {
+          "year": 2026,
+          "return_pct": 74.29
+        }
+      ],
+      "mean_year_pct": 46.15,
+      "mean_year_without_best_pct": 22.0,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": 0.0875,
+        "blends": {
+          "10pct": {
+            "cagr": 16.87,
+            "mdd": -24.11
+          },
+          "20pct": {
+            "cagr": 19.6,
+            "mdd": -24.55
+          }
+        }
+      },
+      "matched_drawdown": {
+        "drawdown": -56.25,
+        "cagr": 19.29,
+        "long_short_cagr": 45.73,
+        "cash_in": "롱숏 20일",
+        "cash_ratio": 0.4892
+      }
+    },
+    "long_short_50": {
+      "display_name": "롱숏 50일",
+      "full": {
+        "cagr": 54.24,
+        "mdd": -59.52
+      },
+      "through_split": {
+        "cagr": 51.5,
+        "mdd": -59.52
+      },
+      "after_split": {
+        "return_pct": 89.09,
+        "mdd": -21.67
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": 41.59
+        },
+        {
+          "year": 2015,
+          "return_pct": 72.27
+        },
+        {
+          "year": 2016,
+          "return_pct": 53.63
+        },
+        {
+          "year": 2017,
+          "return_pct": 119.01
+        },
+        {
+          "year": 2018,
+          "return_pct": 4.17
+        },
+        {
+          "year": 2019,
+          "return_pct": 60.53
+        },
+        {
+          "year": 2020,
+          "return_pct": 249.18
+        },
+        {
+          "year": 2021,
+          "return_pct": 99.81
+        },
+        {
+          "year": 2022,
+          "return_pct": -46.28
+        },
+        {
+          "year": 2023,
+          "return_pct": 109.94
+        },
+        {
+          "year": 2024,
+          "return_pct": 27.22
+        },
+        {
+          "year": 2025,
+          "return_pct": 6.43
+        },
+        {
+          "year": 2026,
+          "return_pct": 89.09
+        }
+      ],
+      "mean_year_pct": 68.2,
+      "mean_year_without_best_pct": 49.03,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": 0.1285,
+        "blends": {
+          "10pct": {
+            "cagr": 19.52,
+            "mdd": -25.43
+          },
+          "20pct": {
+            "cagr": 24.99,
+            "mdd": -27.62
+          }
+        }
+      },
+      "matched_drawdown": {
+        "drawdown": -56.25,
+        "cagr": 52.31,
+        "long_short_cagr": 45.73,
+        "cash_in": "롱숏 50일",
+        "cash_ratio": 0.057
+      }
+    },
+    "long_short_100": {
+      "display_name": "롱숏 100일",
+      "full": {
+        "cagr": 45.31,
+        "mdd": -63.21
+      },
+      "through_split": {
+        "cagr": 44.9,
+        "mdd": -63.21
+      },
+      "after_split": {
+        "return_pct": 48.91,
+        "mdd": -17.64
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": 79.48
+        },
+        {
+          "year": 2015,
+          "return_pct": -14.1
+        },
+        {
+          "year": 2016,
+          "return_pct": -5.21
+        },
+        {
+          "year": 2017,
+          "return_pct": 621.67
+        },
+        {
+          "year": 2018,
+          "return_pct": -21.22
+        },
+        {
+          "year": 2019,
+          "return_pct": 153.52
+        },
+        {
+          "year": 2020,
+          "return_pct": 56.08
+        },
+        {
+          "year": 2021,
+          "return_pct": 37.44
+        },
+        {
+          "year": 2022,
+          "return_pct": 33.2
+        },
+        {
+          "year": 2023,
+          "return_pct": 21.19
+        },
+        {
+          "year": 2024,
+          "return_pct": 9.91
+        },
+        {
+          "year": 2025,
+          "return_pct": 6.8
+        },
+        {
+          "year": 2026,
+          "return_pct": 48.91
+        }
+      ],
+      "mean_year_pct": 79.05,
+      "mean_year_without_best_pct": 31.23,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": 0.1424,
+        "blends": {
+          "10pct": {
+            "cagr": 18.61,
+            "mdd": -22.78
+          },
+          "20pct": {
+            "cagr": 23.12,
+            "mdd": -21.03
+          }
+        }
+      },
+      "matched_drawdown": {
+        "drawdown": -56.25,
+        "cagr": 40.61,
+        "long_short_cagr": 45.73,
+        "cash_in": "롱숏 100일",
+        "cash_ratio": 0.1636
+      }
+    },
+    "long_short_200": {
+      "display_name": "롱숏 200일",
+      "full": {
+        "cagr": 23.66,
+        "mdd": -88.67
+      },
+      "through_split": {
+        "cagr": 21.3,
+        "mdd": -88.67
+      },
+      "after_split": {
+        "return_pct": 54.96,
+        "mdd": -18.41
+      },
+      "yearly_returns": [
+        {
+          "year": 2014,
+          "return_pct": -57.29
+        },
+        {
+          "year": 2015,
+          "return_pct": 38.3
+        },
+        {
+          "year": 2016,
+          "return_pct": 112.12
+        },
+        {
+          "year": 2017,
+          "return_pct": 1394.56
+        },
+        {
+          "year": 2018,
+          "return_pct": -52.65
+        },
+        {
+          "year": 2019,
+          "return_pct": 32.16
+        },
+        {
+          "year": 2020,
+          "return_pct": 68.07
+        },
+        {
+          "year": 2021,
+          "return_pct": -77.22
+        },
+        {
+          "year": 2022,
+          "return_pct": 63.23
+        },
+        {
+          "year": 2023,
+          "return_pct": 57.84
+        },
+        {
+          "year": 2024,
+          "return_pct": 31.01
+        },
+        {
+          "year": 2025,
+          "return_pct": -33.01
+        },
+        {
+          "year": 2026,
+          "return_pct": 54.96
+        }
+      ],
+      "mean_year_pct": 125.54,
+      "mean_year_without_best_pct": 18.27,
+      "core": {
+        "period": [
+          "2013-12-31",
+          "2026-11-27"
+        ],
+        "monthly_correlation": 0.1494,
+        "blends": {
+          "10pct": {
+            "cagr": 16.97,
+            "mdd": -23.22
+          },
+          "20pct": {
+            "cagr": 19.69,
+            "mdd": -29.1
+          }
+        }
+      },
+      "matched_drawdown": {
+        "drawdown": -56.25,
+        "cagr": 17.24,
+        "long_short_cagr": 45.73,
+        "cash_in": "롱숏 200일",
+        "cash_ratio": 0.5598
+      }
+    }
+  }
+}

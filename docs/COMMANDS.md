@@ -33,6 +33,12 @@ uv run python validate_project.py
 python3 ../quant-data/scripts/export.py --to storage/futures
 ```
 
+워크플로우 4(비트코인 롱숏)의 비트코인 시세 · 펀딩비도 같은 이유로 `storage/crypto/` 로 따로 받습니다.
+
+```bash
+python3 ../quant-data/scripts/export.py --to storage/crypto
+```
+
 ---
 
 ## 워크플로우 2: 백테스트 전략 분석
@@ -93,6 +99,17 @@ uv run streamlit run scripts/backtest/app_parameter_stability.py
 uv run python scripts/backtest/run_futures_backtest.py
 # --experiment 인자로 특정 실험 선택 가능 (기본값: all, 선택지는 --help)
 uv run python scripts/backtest/run_futures_backtest.py --experiment <experiment_name>
+```
+
+## 워크플로우 4: 비트코인 롱숏 백테스트 (무기한 선물)
+
+이동평균 넷에 돈을 나눠 맡기는 1배 롱숏을 무기한 선물 계좌(펀딩비 · 강제청산)로 재고, 현물 보유 · 롱만 · 숏만 · 코어와 견줍니다. 수치는 모두 세전입니다. 결론 · 근거는 `docs/research/위성_전략_연구.md` 4.8.
+
+```bash
+# 선행: 워크플로우 1 의 storage/crypto · storage/futures(기준금리) 받기 · 워크플로우 2 의 포트폴리오 백테스트(코어 결과를 읽는다)
+# 출력: storage/results/perpetual/{experiment_name}/ (summary.csv · summary.json · yearly · trades · trade_stats · signals · equity)
+# 등록 실험을 모두 돈다. 확인과 계산을 모두 마친 뒤에 쓴다
+uv run python scripts/backtest/run_perpetual_backtest.py
 ```
 
 ## 품질 검증 (통합)
@@ -169,4 +186,6 @@ uv run pytest --cov=src/qbt --cov-report=html tests/
 )
 ```
 
-선물 대리 러너는 포트폴리오 뒤에 돈다 — 코어 결과의 끝날까지 자르고 코어와 견준다. `storage/futures` 만 다시 받았으면(원자재 ETF · 기준금리) 선물 대리 러너만 다시 돌린다.
+선물 대리 러너는 포트폴리오 뒤에 돈다 — 코어 결과의 끝날까지 자르고 코어와 견준다. `storage/futures` 만 다시 받았으면(원자재 ETF · 기준금리) 선물 대리 러너와 비트코인 롱숏 러너만 다시 돌린다.
+
+비트코인 롱숏 러너(워크플로우 4)는 위 블록에 넣지 않는다 — 펀딩비가 한 번만 받는 고정 자료라 2026-12-22 에 머물러, 코어 결과의 끝날이 그 뒤로 늘거나 비트코인 시세를 그 뒤까지 새로 받으면 쓰기 전에 멈춘다. 코어 결과의 끝날이 2026-12-22 까지면 포트폴리오 러너 뒤에 따로 돌린다 — 돌리지 않으면 코어와 견준 값이 옛 코어의 것으로 남는다. 멈추면 사용자에게 알린다 — 펀딩비를 날마다 붙이는 방식으로 바꾸는 것은 봇을 만들기로 할 때다(quant-data 결정 Q42).

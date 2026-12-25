@@ -87,4 +87,6 @@ qbt 비즈니스 로직 구현 시 준수해야 하는 원칙입니다.
 
 선물 대리 백테스트의 시세 · 금리는 `storage/futures/` 로 따로 받는다(받는 목록 · 매니페스트는 그 폴더 안에 같은 이름). 시세는 위와 같은 `{TICKER}_adjusted.csv` 이름이고, 기준금리 `federal_funds_rate_monthly.csv`(`DATE`=YYYY-MM · `VALUE`=비율)는 시세가 아니라 별도 로더(`engines/futures_engine.load_monthly_rates`)가 읽는다. 이 폴더는 `storage/stock` 과 quant-data 의 다른 판일 수 있다 — 선물 대리 러너가 코어 결과의 끝날까지 잘라 같은 날에서 견준다.
 
+비트코인 롱숏의 시세 · 펀딩비는 `storage/crypto/` 로 따로 받는다(받는 목록 · 매니페스트는 그 폴더 안에 같은 이름). `BTCUSD_raw.csv` 는 배당이 없는 원본 일봉이라 위 두 이름을 쓰지 않고, 하루 펀딩비 `BTCUSDT_funding.csv`(`Date` · `Value`=비율)는 별도 로더(`engines/perpetual_engine.load_daily_funding`)가 읽는다.
+
 데이터 · 결과 경로는 `common_constants.py` 의 경로 상수가 정본이다.
