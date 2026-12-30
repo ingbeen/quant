@@ -63,3 +63,6 @@ temp/
 # Vendor fork (node_modules 제외, 빌드 결과물은 포함)
 vendor/streamlit-lightweight-charts-v5/lightweight_charts_v5/frontend/node_modules/
 !vendor/streamlit-lightweight-charts-v5/lightweight_charts_v5/frontend/build/
+
+# 로컬 전용 연구 자료 (다시 배포할 수 없는 글 · 대용량 — 커밋 금지)
+/local/
